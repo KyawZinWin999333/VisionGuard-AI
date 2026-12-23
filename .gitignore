@@ -1,0 +1,33 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# AI datasets and generated outputs
+datasets/
+runs/
+*.pt
+*.onnx
+*.engine
+assets/samples/
+
+# Frontend
+node_modules/
+dist/
+
+# Local databases
+*.db
+*.sqlite3
+
+# IDE and operating system
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
