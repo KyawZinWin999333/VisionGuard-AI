@@ -31,3 +31,18 @@ dist/
 .idea/
 Thumbs.db
 .DS_Store
+
+# Raw Construction-PPE dataset
+/data/raw/construction-ppe/
+
+# Processed datasets
+/data/processed/
+/reports/annotation_preview.jpg
+
+# Generated training artifacts
+/runs/
+/models/ppe_v1/*.pt
+/assets/ppe_test/
+/reports/dataset_audit.json
+/reports/dataset_preparation.json
+/reports/test_evaluation.json

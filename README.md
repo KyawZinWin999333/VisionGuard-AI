@@ -55,3 +55,46 @@ This project is a workplace safety decision-support prototype, not a certified s
 Kyaw Zin Win
 Bachelor of Computer Science
 Albukhary International University
+
+## VisionGuard PPE Model V1
+
+Custom-trained YOLO11n model for construction PPE detection.
+
+### Supported Classes
+
+- Person
+- Helmet
+- Safety vest
+- Missing helmet
+- Missing safety vest
+
+### Dataset
+
+- Source: Ultralytics Construction-PPE, Ultralytics team
+- License: CC BY 4.0
+- Dataset: https://docs.ultralytics.com/datasets/detect/construction-ppe
+- License URL: https://creativecommons.org/licenses/by/4.0/
+- Changes: Class filtering, annotation correction and grouped dataset splitting
+- Total images: 1,000
+- Training: 638
+- Validation: 160
+- Testing: 202
+- Epochs: 50
+
+### Held-Out Test Results
+
+| Metric | Result |
+|---|---:|
+| Precision | 90.55% |
+| Recall | 76.86% |
+| mAP@50 | 81.86% |
+| mAP@50-95 | 60.48% |
+
+### Current Status
+
+Model training, held-out test evaluation and external image
+inference completed successfully.
+
+V1 is a research prototype. Further improvement is required
+before operational workplace safety use.
+
