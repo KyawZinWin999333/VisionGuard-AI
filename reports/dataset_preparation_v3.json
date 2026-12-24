@@ -1,0 +1,999 @@
+{
+  "dataset": "C:\\my proj\\VisionGuard-AI\\data\\processed\\construction-ppe-v3",
+  "source": {
+    "workspace": "roboflow-universe-projects",
+    "project": "construction-site-safety",
+    "version": 30,
+    "license": "CC BY 4.0",
+    "url": "https://universe.roboflow.com/roboflow-universe-projects/construction-site-safety/dataset/30"
+  },
+  "class_mapping": {
+    "2": 1,
+    "5": 3,
+    "7": 4,
+    "8": 0,
+    "11": 2
+  },
+  "v1_training_images": 638,
+  "external_candidates": 521,
+  "external_selected": 217,
+  "before": {
+    "Person": 1566,
+    "helmet": 1027,
+    "vest": 1178,
+    "no_helmet": 506,
+    "no_vest": 350
+  },
+  "added": {
+    "Person": 493,
+    "helmet": 165,
+    "vest": 80,
+    "no_helmet": 279,
+    "no_vest": 369
+  },
+  "after": {
+    "Person": 2059,
+    "helmet": 1192,
+    "vest": 1258,
+    "no_helmet": 785,
+    "no_vest": 719
+  },
+  "excluded": {
+    "no_violation_annotation": 288,
+    "near_duplicate_candidate": 16
+  },
+  "clipped_boxes": 0,
+  "issues": [
+    {
+      "file": "329_jpg.rf.9756f5181ec140d79439f5aa22216b31.jpg",
+      "reason": "near_duplicate_candidate",
+      "match": "RF/valid/518_jpg.rf.e64b45e3dad449aa09d01987fad46228.jpg"
+    },
+    {
+      "file": "588_jpg.rf.da50ac0812843e85c23592fa3937b8d3.jpg",
+      "reason": "near_duplicate_candidate",
+      "match": "RF/valid/644_jpg.rf.7807631d41054ae9b52df33f1c29c85b.jpg"
+    },
+    {
+      "file": "627_jpg.rf.dcaebe5c7f46e4059f46eb018d571997.jpg",
+      "reason": "near_duplicate_candidate",
+      "match": "RF/valid/644_jpg.rf.7807631d41054ae9b52df33f1c29c85b.jpg"
+    },
+    {
+      "file": "IMG_0871_mp4-10_jpg.rf.037c01f051a10c91a1a83784ee766e12.jpg",
+      "reason": "near_duplicate_candidate",
+      "match": "RF/test/IMG_0871_mp4-11_jpg.rf.077108e2788da772f239603052c49ee1.jpg"
+    },
+    {
+      "file": "IMG_0871_mp4-14_jpg.rf.d03f4e2ddea690cb480d8c186a49a134.jpg",
+      "reason": "near_duplicate_candidate",
+      "match": "RF/selected/IMG_0871_MOV-30_jpg.rf.9dfc49e338e921c31fc6a46ff914fefc.jpg"
+    },
+    {
+      "file": "IMG_0871_mp4-1_jpg.rf.634afaf9876aeefa00addf622f678b7f.jpg",
+      "reason": "near_duplicate_candidate",
+      "match": "RF/selected/IMG_0871_mp4-0_jpg.rf.8a60a57f69c8a17810fd45aa891612a2.jpg"
+    },
+    {
+      "file": "IMG_0871_mp4-23_jpg.rf.a5507e70e716b2c894c3bfa42c061112.jpg",
+      "reason": "near_duplicate_candidate",
+      "match": "RF/test/IMG_0871_mp4-23_jpg.rf.29e223be9ce24464a75d15cf808ed496.jpg"
+    },
+    {
+      "file": "IMG_0871_mp4-9_jpg.rf.c0364e60cd923fe7413a216f435d5c9a.jpg",
+      "reason": "near_duplicate_candidate",
+      "match": "RF/test/IMG_0871_mp4-11_jpg.rf.077108e2788da772f239603052c49ee1.jpg"
+    },
+    {
+      "file": "Movie-on-10-31-22-at-10_08-AM_mov-13_jpg.rf.29b7ccf47b767bec8810af72c403f254.jpg",
+      "reason": "near_duplicate_candidate",
+      "match": "RF/valid/Movie-on-10-31-22-at-10_08-AM_mov-13_jpg.rf.8427fc366e96b4ecb1a5e2526d4b64cc.jpg"
+    },
+    {
+      "file": "Movie-on-10-31-22-at-10_08-AM_mov-27_jpg.rf.7afac3cc961a98d7748041601aa9ec10.jpg",
+      "reason": "near_duplicate_candidate",
+      "match": "RF/valid/Movie-on-10-31-22-at-10_08-AM_mov-22_jpg.rf.548bb1e08669d67062b4b1aab277db31.jpg"
+    },
+    {
+      "file": "Movie-on-10-31-22-at-10_08-AM_mov-3_jpg.rf.ca376393278b2d95e50bac9693917609.jpg",
+      "reason": "near_duplicate_candidate",
+      "match": "RF/valid/Movie-on-10-31-22-at-10_08-AM_mov-6_jpg.rf.d6c12e2df8c51288bf878a23552cebf7.jpg"
+    },
+    {
+      "file": "Movie-on-10-31-22-at-10_08-AM_mov-5_jpg.rf.cf48c1bf2079f3b65db66fb64d925a20.jpg",
+      "reason": "near_duplicate_candidate",
+      "match": "RF/valid/Movie-on-10-31-22-at-10_08-AM_mov-6_jpg.rf.d6c12e2df8c51288bf878a23552cebf7.jpg"
+    },
+    {
+      "file": "youtube-276_jpg.rf.7266f6f2d89a611eca7c90acab9b9015.jpg",
+      "reason": "near_duplicate_candidate",
+      "match": "RF/valid/youtube-277_jpg.rf.7de843580b927e1b97aef1bf20310950.jpg"
+    },
+    {
+      "file": "youtube-29_jpg.rf.b51c9d8e51c019c7aa016827710fd482.jpg",
+      "reason": "near_duplicate_candidate",
+      "match": "RF/selected/youtube-224_jpg.rf.abc528ab99d18b29bfdf783f985157cc.jpg"
+    },
+    {
+      "file": "youtube-502_jpg.rf.6020702ff6042f9bd0bb080e4565480b.jpg",
+      "reason": "near_duplicate_candidate",
+      "match": "RF/valid/youtube-504_jpg.rf.f9a147e51e9c8da3cf7a2f6192350774.jpg"
+    },
+    {
+      "file": "youtube-507_jpg.rf.8259463d335b62243195fde04e7726b4.jpg",
+      "reason": "near_duplicate_candidate",
+      "match": "RF/selected/youtube-506_jpg.rf.91c2de7380708e2d92c444cbc72703f7.jpg"
+    }
+  ],
+  "selected": [
+    {
+      "source": "train\\images\\-1670-_png_jpg.rf.401e319f51f626c5e05ec0692c49b6c4.jpg",
+      "destination": "rf30_2da6d7275ad956f69f5e4cee.jpg"
+    },
+    {
+      "source": "train\\images\\-1680-_png_jpg.rf.6b9519a704f9ab6d81fa1bc4da9fff3e.jpg",
+      "destination": "rf30_b4104b33a1d38947e6743eb8.jpg"
+    },
+    {
+      "source": "train\\images\\-1975-_png_jpg.rf.c52c58310aa9429180e55d02de1ac993.jpg",
+      "destination": "rf30_ab439d593547382b264d1bc1.jpg"
+    },
+    {
+      "source": "train\\images\\-2252-_png_jpg.rf.3519b94c63e390670d1c301304954ffc.jpg",
+      "destination": "rf30_04ac457216b4447a5a8b0308.jpg"
+    },
+    {
+      "source": "train\\images\\-2270-_png_jpg.rf.a4a597e7a0ffb7b95c5b0c59c4271041.jpg",
+      "destination": "rf30_e4b2b4bf8a1d2692bebabbec.jpg"
+    },
+    {
+      "source": "train\\images\\-2297-_png_jpg.rf.180f5463b6a04f7a598d07b9911d8439.jpg",
+      "destination": "rf30_f3f547819ca481260700161a.jpg"
+    },
+    {
+      "source": "train\\images\\-2406-_png_jpg.rf.7269f85661b268c015a5ee54d6e69674.jpg",
+      "destination": "rf30_892d8078c2866f9b1ca24ae3.jpg"
+    },
+    {
+      "source": "train\\images\\-3394-_png_jpg.rf.87d07274f954ac507518c9d82ff3d0b2.jpg",
+      "destination": "rf30_e94d105e13e62fa5234302f6.jpg"
+    },
+    {
+      "source": "train\\images\\-I1-MS09uaqsLdGTFkgnS0Rcg1mmPyAj95ySg_eckoM_jpeg_jpg.rf.4b351cb047c06df4606fa5297a42e65b.jpg",
+      "destination": "rf30_2e72580762f526b23b43c44f.jpg"
+    },
+    {
+      "source": "train\\images\\000415_jpg.rf.b5634019ce7c1f60117cff1f9daa20c5.jpg",
+      "destination": "rf30_a3c159e60c7bc1055a894415.jpg"
+    },
+    {
+      "source": "train\\images\\001425_jpg.rf.ccdefc0e04ac537ea9695148b9cc40b3.jpg",
+      "destination": "rf30_c8f6a724de344afe8cef34f1.jpg"
+    },
+    {
+      "source": "train\\images\\002458_jpg.rf.fabab4c3e50cf0357885300322295cf3.jpg",
+      "destination": "rf30_8d314440ece1e2e210c9fa04.jpg"
+    },
+    {
+      "source": "train\\images\\002654_jpg.rf.a9f5806548b78d8f3db1b8423437008f.jpg",
+      "destination": "rf30_c807a7559c012eca3948034d.jpg"
+    },
+    {
+      "source": "train\\images\\002682_jpg.rf.76dcb2ca0de79b894d8a4f12aed4e45f.jpg",
+      "destination": "rf30_bf966ad5020ba455d8de4f24.jpg"
+    },
+    {
+      "source": "train\\images\\003184_jpg.rf.350907e4e78ed835b42f0aca59001d5a.jpg",
+      "destination": "rf30_5e6c7b212d6b0183632b4a35.jpg"
+    },
+    {
+      "source": "train\\images\\004720_jpg.rf.1fdc84fb0ba279430c7e5ec4d20614f0.jpg",
+      "destination": "rf30_37d3ff82f9c97db1442aa411.jpg"
+    },
+    {
+      "source": "train\\images\\005100_jpg.rf.b806858860e4fe97b915e4585d656613.jpg",
+      "destination": "rf30_11a78b1c6e2f5755fdfe434b.jpg"
+    },
+    {
+      "source": "train\\images\\005139_jpg.rf.ff62a48c0bd4e5b5dff61809c162d3b2.jpg",
+      "destination": "rf30_be2392f18c27c167a4283fa8.jpg"
+    },
+    {
+      "source": "train\\images\\005180_jpg.rf.1527ba2b6c2b201c89ce18a0c465308e.jpg",
+      "destination": "rf30_f631ea39d1a5d8a31d0ed071.jpg"
+    },
+    {
+      "source": "train\\images\\005239_jpg.rf.00dddb5a9aaecbeebe07e0499c4e59eb.jpg",
+      "destination": "rf30_80d6e6dc4a2b909bb8ce3c89.jpg"
+    },
+    {
+      "source": "train\\images\\005310_jpg.rf.779dd1802a50a32495b716c32a9a67d4.jpg",
+      "destination": "rf30_49e56aebe0e73139c30cbbc2.jpg"
+    },
+    {
+      "source": "train\\images\\005376_jpg.rf.f9ddfb0104a7fc8b3473d7daa8cd919f.jpg",
+      "destination": "rf30_8dde612db82c5ea0becc955b.jpg"
+    },
+    {
+      "source": "train\\images\\005577_jpg.rf.8aa66d44cf6021df4a28d10cb1a78f68.jpg",
+      "destination": "rf30_2fb71f046b8e88cbd2317cd0.jpg"
+    },
+    {
+      "source": "train\\images\\005773_jpg.rf.f535cb3ca96d115df41c5a02f30e1c6d.jpg",
+      "destination": "rf30_2950043503f00bca177deafd.jpg"
+    },
+    {
+      "source": "train\\images\\006012_jpg.rf.f7c1f96f913ba35d2e14ec576e5f7ca6.jpg",
+      "destination": "rf30_e924f5cf46673692a4a8fbf0.jpg"
+    },
+    {
+      "source": "train\\images\\006858_jpg.rf.14c55e59e342e104bffda6a89782b313.jpg",
+      "destination": "rf30_33b56ea42993196eae18b5b4.jpg"
+    },
+    {
+      "source": "train\\images\\01235_jpg.rf.59fcb6453e1d0276d34879343c972161.jpg",
+      "destination": "rf30_dcd6eb4fdc98ab413101767e.jpg"
+    },
+    {
+      "source": "train\\images\\01437_jpg.rf.0f7038e4f1c363652d4b5c73c6a623fc.jpg",
+      "destination": "rf30_bc0a5bd833eb2bc84c480c4c.jpg"
+    },
+    {
+      "source": "train\\images\\02629_jpg.rf.664b948ee635abc91ffdbf1fe3b2cd92.jpg",
+      "destination": "rf30_4ebe803458b410f370547225.jpg"
+    },
+    {
+      "source": "train\\images\\1288788-une-employee-aide-des-voyageurs-en-provenance-de-chine-le-26-janvier-2020-a-l-aeroport-de-roissy_jpg.rf.7fefed57af4efa716c7b5bb7dcb1b069.jpg",
+      "destination": "rf30_ecfa4898818817b177f545d1.jpg"
+    },
+    {
+      "source": "train\\images\\135e-huxwryw6451820_jpg.rf.64b64053ff484c7acbb74ad2f46fd726.jpg",
+      "destination": "rf30_4276b0e844acd852b2e324b8.jpg"
+    },
+    {
+      "source": "train\\images\\1582_jpg.rf.8b84f97b1f8533efa9e8a72fc94aef27.jpg",
+      "destination": "rf30_78d38860c4b1fd562bbc820a.jpg"
+    },
+    {
+      "source": "train\\images\\2008_008337_jpg.rf.43e82a2e5b55a85a4106caacc8da8401.jpg",
+      "destination": "rf30_e643aedbeb67e18ed3a6f78e.jpg"
+    },
+    {
+      "source": "train\\images\\2008_008364_jpg.rf.8e0d0ed7821c9bf9d7b11fa15d1376f1.jpg",
+      "destination": "rf30_5e9ecb3a757197e1b6689d1d.jpg"
+    },
+    {
+      "source": "train\\images\\2008_008382_jpg.rf.dd37b781eb2c29e5cc1974f9e85dae91.jpg",
+      "destination": "rf30_e85958064167015f729ffba3.jpg"
+    },
+    {
+      "source": "train\\images\\2008_008444_jpg.rf.d0f7a71acb7a772096e711005655ca89.jpg",
+      "destination": "rf30_bc4afa2e472e62e761e1c57a.jpg"
+    },
+    {
+      "source": "train\\images\\2008_008526_jpg.rf.60f77b66c38e48063ed3e2deebdedbf8.jpg",
+      "destination": "rf30_bd3d64e7c7d7d67a21863398.jpg"
+    },
+    {
+      "source": "train\\images\\2008_008593_jpg.rf.7621cf0bc32d2266189e501c8d1acf32.jpg",
+      "destination": "rf30_907dab216d5fe0e3065cb2b1.jpg"
+    },
+    {
+      "source": "train\\images\\2008_008600_jpg.rf.ac5d2e91563ddea756dbe59c3ea5aa2d.jpg",
+      "destination": "rf30_6acb3b04c77822a4bec519c5.jpg"
+    },
+    {
+      "source": "train\\images\\2008_008618_jpg.rf.1194bdbe07d2c23d899e836facf367af.jpg",
+      "destination": "rf30_95500307d24561a6c7999001.jpg"
+    },
+    {
+      "source": "train\\images\\2008_008629_jpg.rf.680300753cc6dcf6c9bb1a657db8365f.jpg",
+      "destination": "rf30_30719f1788a0c18d95fa6f94.jpg"
+    },
+    {
+      "source": "train\\images\\2008_008652_jpg.rf.fc772618aa069d05e7f705b0769865e3.jpg",
+      "destination": "rf30_5d158478531ee38952bae419.jpg"
+    },
+    {
+      "source": "train\\images\\2009_000063_jpg.rf.c1c829f396812c995c71a5bf2cac0473.jpg",
+      "destination": "rf30_ce64411b56f1aaf5302dbb06.jpg"
+    },
+    {
+      "source": "train\\images\\2009_000280_jpg.rf.63b2c0c5a5cdc32a47063a3db6b7f671.jpg",
+      "destination": "rf30_53d9e8de4589ff94bd7de747.jpg"
+    },
+    {
+      "source": "train\\images\\2009_000379_jpg.rf.350a21e166ddfda05b3949f749566483.jpg",
+      "destination": "rf30_9060a6270e8fc33e1d8e7e21.jpg"
+    },
+    {
+      "source": "train\\images\\2009_002711_jpg.rf.d6db8b16ba22736f732333bf0623acfe.jpg",
+      "destination": "rf30_dd50d1e251950c8bba5ea09e.jpg"
+    },
+    {
+      "source": "train\\images\\2009_002883_jpg.rf.626fd6babb3b63e8795438e96b6be995.jpg",
+      "destination": "rf30_f2e403d589863ce8925a0922.jpg"
+    },
+    {
+      "source": "train\\images\\2009_003000_jpg.rf.0d98c468b5a6960f34729f1c880858f2.jpg",
+      "destination": "rf30_f08e4ad81324a5622c13aa3e.jpg"
+    },
+    {
+      "source": "train\\images\\2009_004148_jpg.rf.ef334043a7ea9a228e3e34e8814085b9.jpg",
+      "destination": "rf30_57ee3a3cb1ef096fcc0c75ee.jpg"
+    },
+    {
+      "source": "train\\images\\2009_004301_jpg.rf.52870185c6f40def32c646caae4aefeb.jpg",
+      "destination": "rf30_0a67159c296a255e6af433a2.jpg"
+    },
+    {
+      "source": "train\\images\\235_jpg.rf.b8dfaa502ede61161a16668a57d539ed.jpg",
+      "destination": "rf30_3e855868b416d8794eb870c2.jpg"
+    },
+    {
+      "source": "train\\images\\2_jpg.rf.81284cfdb1490caf3a2d80f51ac535d1.jpg",
+      "destination": "rf30_29c908c781376960070d1051.jpg"
+    },
+    {
+      "source": "train\\images\\405_jpg.rf.cbc7061cdb399a992067d76804e844ac.jpg",
+      "destination": "rf30_39ac61173bded1c54a5479bc.jpg"
+    },
+    {
+      "source": "train\\images\\494_jpg.rf.dba963e123cb1f6a5ddffc08694c2ec2.jpg",
+      "destination": "rf30_df45ccc5cd1d8c9d087a4bd7.jpg"
+    },
+    {
+      "source": "train\\images\\4c43875bc97cdaece84ac6ce555235f1_jpg.rf.86e52bf33bbbc99fb7ed64b27e93114b.jpg",
+      "destination": "rf30_7db03c5bcf05bce8e8d8cfdf.jpg"
+    },
+    {
+      "source": "train\\images\\60_jpg.rf.682b32af269e78d6e767d13ece292099.jpg",
+      "destination": "rf30_361392a5aebf73f0748d7253.jpg"
+    },
+    {
+      "source": "train\\images\\616_jpg.rf.1bcf574b89339f2321e4348310370519.jpg",
+      "destination": "rf30_62baa326021a9a51db9418ce.jpg"
+    },
+    {
+      "source": "train\\images\\707_jpg.rf.523a36f663e454168dc216ab2ba15c3c.jpg",
+      "destination": "rf30_acb59033912893fb45f04123.jpg"
+    },
+    {
+      "source": "train\\images\\additional_tests-Nomask-wearing_mp4-35_jpg.rf.f846c586dc5d1d4fc8795cd092e6ee61.jpg",
+      "destination": "rf30_e00a09ffdaaa2169d9c6efa4.jpg"
+    },
+    {
+      "source": "train\\images\\airport_inside_0363_jpg.rf.c96d6287fadde0fc530c47e93e0f06e4.jpg",
+      "destination": "rf30_56e65bee40e5053b2cd45c70.jpg"
+    },
+    {
+      "source": "train\\images\\amz_02354_png_jpg.rf.93ee089350f9f2eeac3d2aa9dd07121f.jpg",
+      "destination": "rf30_b8624c765e7066fd47006ff1.jpg"
+    },
+    {
+      "source": "train\\images\\Apple-Tests-Face-ID-Feature-While-Wearing-a-Mask-Shorts_mp4-51_jpg.rf.aec1873064ce036fc10e6e0f12b59e24.jpg",
+      "destination": "rf30_1a76ee808f55d2119cf8dc5d.jpg"
+    },
+    {
+      "source": "train\\images\\autox4_mp4-111_jpg.rf.e1f3676fab8297624586fce2d9b88431.jpg",
+      "destination": "rf30_067c309e2ec51826be381e91.jpg"
+    },
+    {
+      "source": "train\\images\\autox4_mp4-112_jpg.rf.82ae728096c6fe9d9a4d55668ea2abfd.jpg",
+      "destination": "rf30_9bca54f45ba09218807ac47e.jpg"
+    },
+    {
+      "source": "train\\images\\autox4_mp4-42_jpg.rf.863cf14a34c3f80d00878d2c0a35b04c.jpg",
+      "destination": "rf30_372c6215e3912cc77e945a79.jpg"
+    },
+    {
+      "source": "train\\images\\autox6_mp4-157_jpg.rf.0ac08f726f6784a3d688b3d0522625c3.jpg",
+      "destination": "rf30_eb2e6735f04b94fcc74f3ed0.jpg"
+    },
+    {
+      "source": "train\\images\\bowling_0014_jpg.rf.a30c506fadbacc30464e96c898256a20.jpg",
+      "destination": "rf30_d50ce54c0f9c356111d13172.jpg"
+    },
+    {
+      "source": "train\\images\\class1_199_jpg.rf.50a1c4258718bea88141de349bdcd660.jpg",
+      "destination": "rf30_e11e706d5fb4a9c7080b4a78.jpg"
+    },
+    {
+      "source": "train\\images\\class1_235_jpg.rf.1b4c72cde158aa2d06af505279070ec5.jpg",
+      "destination": "rf30_3f4308c881ffad68b5f707f0.jpg"
+    },
+    {
+      "source": "train\\images\\class1_253_jpg.rf.874f90ea46450f628e34a809815bb255.jpg",
+      "destination": "rf30_ec025458a19d5dc107cf8ff8.jpg"
+    },
+    {
+      "source": "train\\images\\class2_074_jpg.rf.69bcc0f3f72eb750f9a42661eb590a5a.jpg",
+      "destination": "rf30_b6bf3050c624b1cc37da6ab8.jpg"
+    },
+    {
+      "source": "train\\images\\class2_093_jpg.rf.19d6e578a8452c7fd9bb3faf87f53837.jpg",
+      "destination": "rf30_1546717a3db6c39631b64e7b.jpg"
+    },
+    {
+      "source": "train\\images\\class2_151_jpg.rf.0c59bd2cbdeaf8edc1e5f22100f98a42.jpg",
+      "destination": "rf30_83aa880542a8150d9a155c37.jpg"
+    },
+    {
+      "source": "train\\images\\class2_158_jpg.rf.9f44ca88eac8f25085a81a3a48956252.jpg",
+      "destination": "rf30_8d8ccb80c22f42e8cd04ad3a.jpg"
+    },
+    {
+      "source": "train\\images\\class2_187_jpg.rf.6ea460d606802101786ee057ab3feaf7.jpg",
+      "destination": "rf30_da1686272171cf842e64bca6.jpg"
+    },
+    {
+      "source": "train\\images\\class5_012_jpg.rf.37f87dbc14a4228891cd843fa064cae5.jpg",
+      "destination": "rf30_401008fd03a3f7eb268cf868.jpg"
+    },
+    {
+      "source": "train\\images\\construction-2-_mp4-213_jpg.rf.dfb6eeb8f26fefbe908279108851a055.jpg",
+      "destination": "rf30_88c353adbb90f62a92a62965.jpg"
+    },
+    {
+      "source": "train\\images\\construction-3-_mp4-122_jpg.rf.7c807f16e59666f4940085f218c8fc80.jpg",
+      "destination": "rf30_74854607950ead9aa3d62f80.jpg"
+    },
+    {
+      "source": "train\\images\\construction-3-_mp4-148_jpg.rf.c5dcdc597584b7a6bcc34e5e1c02d9cb.jpg",
+      "destination": "rf30_050466a730f95d1f281ec203.jpg"
+    },
+    {
+      "source": "train\\images\\construction-3-_mp4-14_jpg.rf.d525afcf8bcc4ae3636175625d4bbd01.jpg",
+      "destination": "rf30_8dc9c83ec83b019efd5e9013.jpg"
+    },
+    {
+      "source": "train\\images\\construction-3-_mp4-162_jpg.rf.d0fa95570ed53737b10c07dc1592a42d.jpg",
+      "destination": "rf30_2155d2803b9b1486153134a5.jpg"
+    },
+    {
+      "source": "train\\images\\construction-3-_mp4-166_jpg.rf.552b634f7208561337dc386849a24e16.jpg",
+      "destination": "rf30_336cfb60f654f17761b0d88c.jpg"
+    },
+    {
+      "source": "train\\images\\construction-3-_mp4-211_jpg.rf.6828b7fa7d6417008ace521886900cde.jpg",
+      "destination": "rf30_992db1d95e925602f39e4c4a.jpg"
+    },
+    {
+      "source": "train\\images\\construction-3-_mp4-23_jpg.rf.49022f7331d5dd291b3c17e25091e055.jpg",
+      "destination": "rf30_edc4f244e7c754aade2e5024.jpg"
+    },
+    {
+      "source": "train\\images\\construction-3-_mp4-67_jpg.rf.80d8d4cf508ec028b4070fb7fb41c2f2.jpg",
+      "destination": "rf30_334519de2ae5a6949dd2f254.jpg"
+    },
+    {
+      "source": "train\\images\\construction-4-_mp4-127_jpg.rf.0d19a11a9caf10128491e1d054eb2489.jpg",
+      "destination": "rf30_e8be27363bbc4540f573136c.jpg"
+    },
+    {
+      "source": "train\\images\\construction-4-_mp4-182_jpg.rf.c73cecb758fdf9bc234dd549a52ad26f.jpg",
+      "destination": "rf30_748b1f895a6861fe0de7a4c4.jpg"
+    },
+    {
+      "source": "train\\images\\construction-4-_mp4-19_jpg.rf.e58b194df843a1b319bc0c3943eb9bcd.jpg",
+      "destination": "rf30_5bef7f6b0d0e6e99287ace7e.jpg"
+    },
+    {
+      "source": "train\\images\\construction-4-_mp4-41_jpg.rf.72b3f5f452360e5480139359b48b4cdd.jpg",
+      "destination": "rf30_bfa1d8a7372210d264b656e3.jpg"
+    },
+    {
+      "source": "train\\images\\construction-435-_jpg.rf.37c511d74a0528398b7590e0100cc7e8.jpg",
+      "destination": "rf30_9b122b9345da77c2236a7bfc.jpg"
+    },
+    {
+      "source": "train\\images\\construction-5-_mp4-136_jpg.rf.f86835cf09ee0e1d879c59ff275c00da.jpg",
+      "destination": "rf30_fd8d600648013073b367972c.jpg"
+    },
+    {
+      "source": "train\\images\\construction-5-_mp4-39_jpg.rf.b871f5308384de13f70aff22e81b4a5b.jpg",
+      "destination": "rf30_587f7f8d472a637372cbeed0.jpg"
+    },
+    {
+      "source": "train\\images\\construction-860-_jpg.rf.67cee02056616afdaab6e3ab84dd12d3.jpg",
+      "destination": "rf30_f0eb473cd230c12173266daa.jpg"
+    },
+    {
+      "source": "train\\images\\construction-872-_jpg.rf.116ce58ab138e646652cf35029334b96.jpg",
+      "destination": "rf30_380eced6a78ff0f3b558df83.jpg"
+    },
+    {
+      "source": "train\\images\\ezgif-frame-049_jpg.rf.5f3c4f3a0d783b825bb0cf16dfc074f0.jpg",
+      "destination": "rf30_e7c48737976dc36b2b67f0ae.jpg"
+    },
+    {
+      "source": "train\\images\\helmet999595_jpg.rf.33cdba73b031e594e7ac408a3b6ea706.jpg",
+      "destination": "rf30_6c96e95088d20e76f9e95988.jpg"
+    },
+    {
+      "source": "train\\images\\helmet999863_jpg.rf.0d7c424dc286c0e00e463ee480efb7a7.jpg",
+      "destination": "rf30_1ea2d682145ce0dae6910643.jpg"
+    },
+    {
+      "source": "train\\images\\hqdefault_jpg.rf.6a24fd199caa82877d7c1ec0a8765f2b.jpg",
+      "destination": "rf30_b2616489e0c5075c55009d50.jpg"
+    },
+    {
+      "source": "train\\images\\image_1004_jpg.rf.281e21fcda31f255e701ec93af90a2d0.jpg",
+      "destination": "rf30_5e4beafec1582d8625bbeeac.jpg"
+    },
+    {
+      "source": "train\\images\\image_1006_jpg.rf.899c57eefe5ff453c55da275183d7e41.jpg",
+      "destination": "rf30_98835a8f9e093e8ea7580180.jpg"
+    },
+    {
+      "source": "train\\images\\Image_1021_jpg.rf.99bc10b41d0e320262a0ebbe08f78009.jpg",
+      "destination": "rf30_09dce7861297434f2b600e09.jpg"
+    },
+    {
+      "source": "train\\images\\image_120_jpg.rf.399943914638088bfaa9bdcf9dd8c931.jpg",
+      "destination": "rf30_8e67fb046882dff82da6b51d.jpg"
+    },
+    {
+      "source": "train\\images\\image_221_jpg.rf.da066a807891dacbc6c2a0d2f2f9504f.jpg",
+      "destination": "rf30_b0bac05142feceb313695028.jpg"
+    },
+    {
+      "source": "train\\images\\image_288_jpg.rf.5f48896b3f1fdad2b8a7f33e72b37fd0.jpg",
+      "destination": "rf30_18b7d30b4c60115797659818.jpg"
+    },
+    {
+      "source": "train\\images\\image_28_jpg.rf.562f70cba1cdb3db0aa6a643b180cf1f.jpg",
+      "destination": "rf30_f8e1e5cd81054f83eb9d71ef.jpg"
+    },
+    {
+      "source": "train\\images\\image_294_jpg.rf.5fb9cd41be3058a6106727c9c10cae6f.jpg",
+      "destination": "rf30_61f74fa5c63d8a7a03e698ac.jpg"
+    },
+    {
+      "source": "train\\images\\image_39_jpg.rf.8a82ef0155e40f538856e434db370639.jpg",
+      "destination": "rf30_27036208242faedef6b727d4.jpg"
+    },
+    {
+      "source": "train\\images\\image_435_jpg.rf.75796c9d6cf761c1043a8e5cc4493c25.jpg",
+      "destination": "rf30_09902d0dcb348abecc2cdc48.jpg"
+    },
+    {
+      "source": "train\\images\\image_475_jpg.rf.fa179e6c769f333c466c06a788d82afa.jpg",
+      "destination": "rf30_b31fe1b4d94a3fed17528a16.jpg"
+    },
+    {
+      "source": "train\\images\\image_620_jpg.rf.c08e9e8804125961962ae78a3394d1ad.jpg",
+      "destination": "rf30_5470376e72ef645d55597f5e.jpg"
+    },
+    {
+      "source": "train\\images\\image_662_jpg.rf.94a82c218fe04ff178af995e357f006c.jpg",
+      "destination": "rf30_e18d664b8d21437bffbf1b49.jpg"
+    },
+    {
+      "source": "train\\images\\image_704_jpg.rf.3a5139a2169382f9b4ed2d61c0591d3b.jpg",
+      "destination": "rf30_2de10c40f77fe964889e7b28.jpg"
+    },
+    {
+      "source": "train\\images\\image_716_jpg.rf.2f6776b468442e62c5c3ac4442a12344.jpg",
+      "destination": "rf30_f83371fc846d64985132fce6.jpg"
+    },
+    {
+      "source": "train\\images\\image_721_jpg.rf.7238495f8a2aed2c06d399a47da470e1.jpg",
+      "destination": "rf30_5a88dd8182774df7d7c59138.jpg"
+    },
+    {
+      "source": "train\\images\\image_757_jpg.rf.78be975b2e48c2308503b0ba4c0f1e37.jpg",
+      "destination": "rf30_3c8bfef2ec3de7bdb4f1645f.jpg"
+    },
+    {
+      "source": "train\\images\\image_781_jpg.rf.b2e8adaa0b60afe9729a463b76e28233.jpg",
+      "destination": "rf30_84679dd0d793dc2f29c1813f.jpg"
+    },
+    {
+      "source": "train\\images\\image_784_jpg.rf.7a0d58d483ad9aba411ad216900540c9.jpg",
+      "destination": "rf30_8a3ef11081f7d590b070e4ba.jpg"
+    },
+    {
+      "source": "train\\images\\image_818_jpg.rf.5927e1e66744164d66eba2a6a8fc84fb.jpg",
+      "destination": "rf30_58f9616575a61758884569a6.jpg"
+    },
+    {
+      "source": "train\\images\\image_833_jpg.rf.0b8521c1370b58da289abcc100c091d8.jpg",
+      "destination": "rf30_c92009d5bf47648146e07967.jpg"
+    },
+    {
+      "source": "train\\images\\image_841_jpg.rf.5785f391d1f85199e0aef98f7878588e.jpg",
+      "destination": "rf30_e05f01a60e75d910ae035f4e.jpg"
+    },
+    {
+      "source": "train\\images\\image_875_jpg.rf.5fe1c7657580785388542b57a3c03c90.jpg",
+      "destination": "rf30_ce1366d9b2c68f269f183ec3.jpg"
+    },
+    {
+      "source": "train\\images\\image_880_jpg.rf.c6e640843d763ae147c3f8372fb20e02.jpg",
+      "destination": "rf30_a30f7cd15205ec5143a10bd5.jpg"
+    },
+    {
+      "source": "train\\images\\image_93_jpg.rf.f649a8108822494307de526ed35b0b5b.jpg",
+      "destination": "rf30_2d22a3532d9b9e5e9493f669.jpg"
+    },
+    {
+      "source": "train\\images\\image_95_jpg.rf.2cab76a9d6b6dc3d067a9a019daa4cc2.jpg",
+      "destination": "rf30_1d6ccae50d2e7806c3cf3725.jpg"
+    },
+    {
+      "source": "train\\images\\image_965_jpg.rf.10b6b9a888bbae9bc9e58030ffa82438.jpg",
+      "destination": "rf30_dba92918b04aeb98aac47ce2.jpg"
+    },
+    {
+      "source": "train\\images\\Image_991_jpg.rf.0bf2a874cd53c213995c1b8dd91d81d9.jpg",
+      "destination": "rf30_94a1b22e7ac75145429aaed2.jpg"
+    },
+    {
+      "source": "train\\images\\img17_jpg.rf.2e7f06ceb624e63f407fc3334aa8a4a6.jpg",
+      "destination": "rf30_5786c77cd4fb1ec5429099b2.jpg"
+    },
+    {
+      "source": "train\\images\\img_037_jpg.rf.0a95eb8ec3ed7d0cda93b491fdb21ec1.jpg",
+      "destination": "rf30_01aeba8655c19771fcca4290.jpg"
+    },
+    {
+      "source": "train\\images\\img_038_jpg.rf.783fa1f718bb6e256c016eab2138a705.jpg",
+      "destination": "rf30_d61dfa2f9d964cce58f04377.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_0871_MOV-30_jpg.rf.9dfc49e338e921c31fc6a46ff914fefc.jpg",
+      "destination": "rf30_9785048202d55a8aae28ed65.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_0871_MOV-39_jpg.rf.9013bcce27be6b356fa3579d13b2b05e.jpg",
+      "destination": "rf30_8669bebfbddc54a77968bc39.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_0871_mp4-0_jpg.rf.8a60a57f69c8a17810fd45aa891612a2.jpg",
+      "destination": "rf30_64e2cef87703917b8496c93c.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_0871_mp4-13_jpg.rf.15e9d9880e1db9b940b5491fdd2221b0.jpg",
+      "destination": "rf30_2ee2b4607c9c36398aff1f7a.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_0871_mp4-20_jpg.rf.a1691991c7be8cd42d85f979a2d2218f.jpg",
+      "destination": "rf30_56fd1cecd4179b8b817e3747.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_0871_mp4-21_jpg.rf.6720daa3a09b0c369777148e1a48d99b.jpg",
+      "destination": "rf30_78a9ce1d5458ba5bbe0f5c7c.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_0871_mp4-24_jpg.rf.8c824c18e634f3e6fbddabf1e5c09795.jpg",
+      "destination": "rf30_a65a3f705e0a6ac693e2d6f0.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_0871_mp4-5_jpg.rf.c605d55b867d254ce7ee93c0bdfdd183.jpg",
+      "destination": "rf30_d936f0e7c2fae0db47b206e3.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_0873_MOV-10_jpg.rf.b3bbf83a6fc6a9bc7e5441263a8c989c.jpg",
+      "destination": "rf30_644889e84bd5b7070c623a40.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_3094_mp4-45_jpg.rf.24037903ba9d50a35d4d6d979178cebc.jpg",
+      "destination": "rf30_46ae0f78696cfd8e84e6fba2.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_3100_mp4-0_jpg.rf.1f8fcce8b2f90e1ca03720250ecce710.jpg",
+      "destination": "rf30_0847ea951678ce181ca306ee.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_3100_mp4-15_jpg.rf.5f25217a78c27110960664c8c1abb1e7.jpg",
+      "destination": "rf30_c882700743a1532ba0d4719d.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_3100_mp4-17_jpg.rf.63e9af5bfa9d19b9f2e4ba75f8117553.jpg",
+      "destination": "rf30_f278928d4c6bbf5258718cdc.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_3100_mp4-23_jpg.rf.0c4b98788dc3f1b9f180472875efdc72.jpg",
+      "destination": "rf30_0895580bb3bb2808fb6ba944.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_3100_mp4-24_jpg.rf.61644c1c1d9a26cebd4774f15b612c97.jpg",
+      "destination": "rf30_4503e563cc2a0d4b151ca46b.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_3100_mp4-25_jpg.rf.a143a7c5f4a61cea6409fba5165a95b6.jpg",
+      "destination": "rf30_d369b3566a22ebcab17e5c39.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_3100_mp4-2_jpg.rf.9ca1393b4feb02c480a67e6e09d3ca84.jpg",
+      "destination": "rf30_84329bd671a2e69da870157b.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_3100_mp4-5_jpg.rf.f0648a2bcfa8f944d42cb51416a03bf4.jpg",
+      "destination": "rf30_4dcdcb1fc85fc10979baec7d.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_3100_mp4-6_jpg.rf.5c3f0100b764e5f78af5f44e84f6464e.jpg",
+      "destination": "rf30_00d4e3361f203b74d66797d9.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_3103_mp4-10_jpg.rf.4477271ef0647c38b45c2c6ea4c30125.jpg",
+      "destination": "rf30_6258aa717fed070f5921922e.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_3103_mp4-11_jpg.rf.29b48bd197f4554edfaecdf867317e1e.jpg",
+      "destination": "rf30_f551761e7d65893ceece0ff0.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_3103_mp4-15_jpg.rf.9c7049b22f1f65175ad54fb612f14da0.jpg",
+      "destination": "rf30_7fc4e7aeb2306b05a4bc9782.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_3103_mp4-17_jpg.rf.640170b6a0f2eeac5f69dd46ebbe2e00.jpg",
+      "destination": "rf30_e0fa28d1954bbff474959689.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_3103_mp4-1_jpg.rf.37fa69fa4b83c31b5556da948271233e.jpg",
+      "destination": "rf30_5488fed12ec16c2f74717588.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_3103_mp4-3_jpg.rf.abf417a32f98162e8a1c3cf585250dd7.jpg",
+      "destination": "rf30_c6afea0210c8b8a470ec0a6e.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_4921-2_mp4-40_jpg.rf.992197124e6ba28b35551370a2acfc88.jpg",
+      "destination": "rf30_77882cc8f30431dcef733cf0.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_5024_mp4-2_jpg.rf.1bafa93ef2a3b2927f8e0f325c90a204.jpg",
+      "destination": "rf30_08e0f0382b9e3eff62db410e.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_5024_mp4-4_jpg.rf.8728bccae5ce8adafefe06dc95e6218c.jpg",
+      "destination": "rf30_eaa1766b09dc4c815601e3da.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_5024_mp4-5_jpg.rf.659cd0086834cd0026fea600155edc99.jpg",
+      "destination": "rf30_5f9bc75e0311d1aba2c0b2fe.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_7211_PNG_jpg.rf.4843bb35518c92aa82e7b7f147923bc6.jpg",
+      "destination": "rf30_6aef3f094a069ed328102060.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_7286_JPG_jpg.rf.9542f9142085e3843b5501c4a06211ad.jpg",
+      "destination": "rf30_405879097c9aea3e286792d3.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_9949-1-_mp4-24_jpg.rf.e20ee0c42c18e57b27f958dda9572c10.jpg",
+      "destination": "rf30_468f3cb1ce2e0b0b9f804773.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_9949-1-_mp4-63_jpg.rf.9501840e415a4b1380b5ffef959ae5be.jpg",
+      "destination": "rf30_0fb15df7f434ddd1fef972ce.jpg"
+    },
+    {
+      "source": "train\\images\\IMG_9949-1-_mp4-6_jpg.rf.a3926785a16a643d36a4d5a9ddf6567a.jpg",
+      "destination": "rf30_a35c8fc3d7e5dbe1db1d87e3.jpg"
+    },
+    {
+      "source": "train\\images\\Industrial-3-Part-Skymaster-insitu_jpg.rf.2a9ea468641b9e0f571b5c6fc7b202a1.jpg",
+      "destination": "rf30_87a6f866eb5582c7ec98f74c.jpg"
+    },
+    {
+      "source": "train\\images\\maksssksksss710_png_jpg.rf.1f4f50018df181ae7067a267c21794fd.jpg",
+      "destination": "rf30_bc88d65a3869786a6c8506cd.jpg"
+    },
+    {
+      "source": "train\\images\\maksssksksss795_png_jpg.rf.30209c186c8b3c78d376710f3bcddcf6.jpg",
+      "destination": "rf30_91ce69db3f7c1cf581542060.jpg"
+    },
+    {
+      "source": "train\\images\\mask-wearing-1632932085584_png_jpg.rf.d2b00ed2efcaaf9c732be7ffdb9bf2b4.jpg",
+      "destination": "rf30_7a7fce7e8e441f35793ec6a7.jpg"
+    },
+    {
+      "source": "train\\images\\mask-wearing-1632933572733_png_jpg.rf.8b37b28a585b53f81e776fb1de7967da.jpg",
+      "destination": "rf30_1b32c1f80632a440af9bf432.jpg"
+    },
+    {
+      "source": "train\\images\\Mask2_mov-44_jpg.rf.fb2f2b9d7eb0af15dccc3bd689b191df.jpg",
+      "destination": "rf30_25aae391539ca58157da6727.jpg"
+    },
+    {
+      "source": "train\\images\\mo-justin-mask-NoMask_mov-34_jpg.rf.edbb21f414c150650db878f1f4aa4541.jpg",
+      "destination": "rf30_22f3febf29c2d0f77b2a11d2.jpg"
+    },
+    {
+      "source": "train\\images\\Movie-on-10-31-22-at-10_08-AM_mov-0_jpg.rf.0b27eadad4a69b5d54cb3e07b8bd9ab2.jpg",
+      "destination": "rf30_5f197319efd151d322ab8252.jpg"
+    },
+    {
+      "source": "train\\images\\Movie-on-10-31-22-at-10_08-AM_mov-10_jpg.rf.71857cb8f1c10098fdb307a007d6d7b0.jpg",
+      "destination": "rf30_2c6dbe44966675bfe704fc5f.jpg"
+    },
+    {
+      "source": "train\\images\\Movie-on-10-31-22-at-10_08-AM_mov-14_jpg.rf.11c46585447390f603e63d155de82ce6.jpg",
+      "destination": "rf30_116dee4e5f78feaf40dd14b3.jpg"
+    },
+    {
+      "source": "train\\images\\Movie-on-10-31-22-at-10_08-AM_mov-15_jpg.rf.fb7d09855392ec40056ab097caefd93c.jpg",
+      "destination": "rf30_cfd01714b2b1cf89398669a1.jpg"
+    },
+    {
+      "source": "train\\images\\Movie-on-10-31-22-at-10_08-AM_mov-28_jpg.rf.7cab1c2597b8adaeced1252d5f5153e1.jpg",
+      "destination": "rf30_38abb9f157ee060467eca335.jpg"
+    },
+    {
+      "source": "train\\images\\Movie-on-10-31-22-at-10_08-AM_mov-9_jpg.rf.119ca185f9308d54f18a782d5ab173fc.jpg",
+      "destination": "rf30_b405db169e072d4bc3fb323f.jpg"
+    },
+    {
+      "source": "train\\images\\Nhh_img_141_jpg.rf.81e08ea0bc69903ef5c47c4279b1cb45.jpg",
+      "destination": "rf30_edb1cd3d8b82eea9d915e41d.jpg"
+    },
+    {
+      "source": "train\\images\\p65621379_jpg.rf.4a9351f341b303de87e94a0cd3d9b366.jpg",
+      "destination": "rf30_5aee29b8dab9d091d6615c08.jpg"
+    },
+    {
+      "source": "train\\images\\ppe_0015_jpg.rf.bef439a989ca402361bfc22e439250de.jpg",
+      "destination": "rf30_685e879ec0e0d5cea0e93ae3.jpg"
+    },
+    {
+      "source": "train\\images\\ppe_0491_jpg.rf.b1278b2ac93e6104a971363aa35df594.jpg",
+      "destination": "rf30_caf770fcfde8148555aee00c.jpg"
+    },
+    {
+      "source": "train\\images\\ppe_0629_jpg.rf.f5a6560a66d6bd316e72e161ac5db9a8.jpg",
+      "destination": "rf30_306a6acd01eec4729ce2c094.jpg"
+    },
+    {
+      "source": "train\\images\\ppe_1212_jpg.rf.498c9306ccb3b04d3d772266d4cf022f.jpg",
+      "destination": "rf30_1a965f71b9db2ef35f98754c.jpg"
+    },
+    {
+      "source": "train\\images\\REVZGCBIJNQPMIIXOKDCQA3GJI_jpg.rf.e3a583b44a658172ca79f05595583da7.jpg",
+      "destination": "rf30_7368dfbddac91c134c7dca1b.jpg"
+    },
+    {
+      "source": "train\\images\\RPReplay_Final1667001201_MP4-21_jpg.rf.62590c0f1c102677fdb7d4d6e5ea46c0.jpg",
+      "destination": "rf30_76e01ad7e616e5da2d8fa85c.jpg"
+    },
+    {
+      "source": "train\\images\\RPReplay_Final1667001201_MP4-334_jpg.rf.54451bada41abcf406f8b3ffe496b2f8.jpg",
+      "destination": "rf30_9a086bbf51a827a3dd159045.jpg"
+    },
+    {
+      "source": "train\\images\\RPReplay_Final1667001201_MP4-370_jpg.rf.39ef0e7c3c6e88168469b6468fb60dd4.jpg",
+      "destination": "rf30_6c811643703662f9b11af58d.jpg"
+    },
+    {
+      "source": "train\\images\\RPReplay_Final1667001201_MP4-55_jpg.rf.e032b47eb7871cc7a8eb60c6c7432406.jpg",
+      "destination": "rf30_0aac9a26ee98f00977157f9d.jpg"
+    },
+    {
+      "source": "train\\images\\RPReplay_Final1667001201_MP4-79_jpg.rf.b87c0f5ebf875333599fc13a6f07b341.jpg",
+      "destination": "rf30_cb8306da61f7622d3e611efd.jpg"
+    },
+    {
+      "source": "train\\images\\RTX7CD4D-e1580252893876_jpg.rf.fe91fc0a05ef29cb8d0e89d3943e589f.jpg",
+      "destination": "rf30_1bcd772bd4229d53a1919489.jpg"
+    },
+    {
+      "source": "train\\images\\Screenshot_20210830-123141_Instagram_jpg.rf.973777942c16dfc393ea623d6b59893b.jpg",
+      "destination": "rf30_001ccf8bb01056dc2c7e2d6c.jpg"
+    },
+    {
+      "source": "train\\images\\smartmi-3pcs-filter-mask-pm25-haze-dustproof-mask-with-vent_jpg.rf.c11e9743d772b3fbfa343e79e396c29c.jpg",
+      "destination": "rf30_365068b54cbd58b53e48c5f8.jpg"
+    },
+    {
+      "source": "train\\images\\video_CDC-YOUTUBE_mp4-50_jpg.rf.06953cb42074ecc11c513c8ceebc91bb.jpg",
+      "destination": "rf30_37f14468c518989c4d361829.jpg"
+    },
+    {
+      "source": "train\\images\\video_CDC-YOUTUBE_mp4-60_jpg.rf.24624bd1cd9c14b0691d1bdbc681c397.jpg",
+      "destination": "rf30_2dd4dca0ed2ccc9472234947.jpg"
+    },
+    {
+      "source": "train\\images\\w1240-p16x9-fa978043deff83fed485af12d16e39c61398fc30_jpg.rf.4a0212e76c53f136d05119e81eae48ee.jpg",
+      "destination": "rf30_ceff88c91dfd11e90af5b814.jpg"
+    },
+    {
+      "source": "train\\images\\youtube-116_jpg.rf.2f837a42c2164c7c9af20087a236ecc8.jpg",
+      "destination": "rf30_0990e6c2ef5eadd25571fe81.jpg"
+    },
+    {
+      "source": "train\\images\\youtube-134_jpg.rf.1fa0113d4a32206e1a2de23c52281a9e.jpg",
+      "destination": "rf30_0ee8d91306c2f497b7a2865e.jpg"
+    },
+    {
+      "source": "train\\images\\youtube-137_jpg.rf.57214e6b5377b8eb3ec1191d21bf00a5.jpg",
+      "destination": "rf30_f4c2e2a925fa4c5d029f14cd.jpg"
+    },
+    {
+      "source": "train\\images\\youtube-196_jpg.rf.f8b363e2f0176b7c06476c16c35ccb58.jpg",
+      "destination": "rf30_5dc2ccc4a7f153a5a99984c0.jpg"
+    },
+    {
+      "source": "train\\images\\youtube-197_jpg.rf.3cfcbe25b0f3553f8d304640693d2b60.jpg",
+      "destination": "rf30_070179182da88e6766f595a9.jpg"
+    },
+    {
+      "source": "train\\images\\youtube-224_jpg.rf.abc528ab99d18b29bfdf783f985157cc.jpg",
+      "destination": "rf30_9637cd707931a435c7806bc5.jpg"
+    },
+    {
+      "source": "train\\images\\youtube-242_jpg.rf.1189d905a508d5ace73df748fd797ce7.jpg",
+      "destination": "rf30_03f70d2f11ea2533eb93005c.jpg"
+    },
+    {
+      "source": "train\\images\\youtube-25_jpg.rf.248bf2de1fa6c480ef883b72aae03cd0.jpg",
+      "destination": "rf30_8e40578a3ca4c377254e36c3.jpg"
+    },
+    {
+      "source": "train\\images\\youtube-260_jpg.rf.cdb7f4f994ee73b0df7c9cd54d0af513.jpg",
+      "destination": "rf30_ef994bac4157813d6f5834cf.jpg"
+    },
+    {
+      "source": "train\\images\\youtube-266_jpg.rf.032e44ea6433b3f2ec283eedafcc5b31.jpg",
+      "destination": "rf30_5e9fe72ed7c8ff653a7d379f.jpg"
+    },
+    {
+      "source": "train\\images\\youtube-300_jpg.rf.0d6d806cde47668ca6a9200035430c46.jpg",
+      "destination": "rf30_78ec3a7ce3084a69bc9b0d4d.jpg"
+    },
+    {
+      "source": "train\\images\\youtube-348_jpg.rf.bc9e3dc22e92a142cf562f4adb3c56eb.jpg",
+      "destination": "rf30_f51626a9d6bff50f67c9604b.jpg"
+    },
+    {
+      "source": "train\\images\\youtube-396_jpg.rf.03c19c9ca34e9996038b5343da20126a.jpg",
+      "destination": "rf30_d78dabbcc7f482d25b77de24.jpg"
+    },
+    {
+      "source": "train\\images\\youtube-409_jpg.rf.7ae03ab659e8caec67ad7530f6c909c6.jpg",
+      "destination": "rf30_c0f598a318d745b776b5c0fa.jpg"
+    },
+    {
+      "source": "train\\images\\youtube-497_jpg.rf.09856126a99263dfe977f4922f9c0c46.jpg",
+      "destination": "rf30_e37d12e243edeb5dbd342b4d.jpg"
+    },
+    {
+      "source": "train\\images\\youtube-499_jpg.rf.a1acdd4b7838934d7ee07a59497200bc.jpg",
+      "destination": "rf30_f3cd2d85076e5411424cb4a9.jpg"
+    },
+    {
+      "source": "train\\images\\youtube-49_jpg.rf.7034a402f499e5d456e8df0dbd09a40f.jpg",
+      "destination": "rf30_51b9d74deb3fdc6799b5b447.jpg"
+    },
+    {
+      "source": "train\\images\\youtube-506_jpg.rf.91c2de7380708e2d92c444cbc72703f7.jpg",
+      "destination": "rf30_3bcb10f4dc1c0a01bd9b9afd.jpg"
+    },
+    {
+      "source": "train\\images\\youtube-51_jpg.rf.739fb4b43397b9254ea42a66677bac36.jpg",
+      "destination": "rf30_3e7a67fc1904baa205a1e6ed.jpg"
+    },
+    {
+      "source": "train\\images\\youtube-57_jpg.rf.130f0d58cb26d3a33d7203c868f058f4.jpg",
+      "destination": "rf30_c63403f1208b1f2e84e7226e.jpg"
+    },
+    {
+      "source": "train\\images\\youtube-64_jpg.rf.7105930185725e3385681ee0de648ca8.jpg",
+      "destination": "rf30_853b0499845cf4a674d134b5.jpg"
+    },
+    {
+      "source": "train\\images\\YouTube-FreeStockFootage_Child-playing-with-parents-JoyLaughterHD-RQ_qqCZOkZk-720p_mp4-42_jpg.rf.f3c77e0965d061c15c042b99414c01c2.jpg",
+      "destination": "rf30_13947fbf1adf34bfe9f71fbb.jpg"
+    },
+    {
+      "source": "train\\images\\YouTube_FreeStockFootage_People-wearing-face-mask_Empty-Street_Covid19-D_DbgrvhlGs-720p_mp4-11_jpg.rf.5703a15615ab2c4694eb2b5fe48ead86.jpg",
+      "destination": "rf30_1f807667968e00426ffa87c0.jpg"
+    }
+  ],
+  "note": "Hashes detect candidates, but cannot certify scene-level independence or label completeness."
+}

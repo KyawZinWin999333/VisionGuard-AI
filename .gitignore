@@ -46,3 +46,5 @@ Thumbs.db
 /reports/dataset_audit.json
 /reports/dataset_preparation.json
 /reports/test_evaluation.json
+
+/data/
