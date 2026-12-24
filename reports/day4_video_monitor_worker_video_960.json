@@ -1,0 +1,66 @@
+{
+    "source": "worker_video.mp4",
+    "model": "ppe_v2a_960_best.pt",
+    "inference_size": 960,
+    "source_fps": 23.976023976023978,
+    "timestamp_source": "CAP_PROP_POS_MSEC",
+    "first_media_timestamp": 0.0,
+    "last_media_timestamp": 6.214541666666666,
+    "observed_media_span_seconds": 6.215,
+    "session_end_reason": "frame_limit",
+    "processing_seconds": 6.072,
+    "pipeline_fps": 24.703,
+    "session_id": "8c659785e8714e12bd08c873303f65c2",
+    "time_basis": "media",
+    "compliance_config": {
+        "missing_confirmation_seconds": 2.0,
+        "recovery_confirmation_seconds": 1.0,
+        "incident_cooldown_seconds": 10.0,
+        "stale_worker_timeout_seconds": 5.0,
+        "max_evidence_gap_seconds": 0.5
+    },
+    "frames_processed": 150,
+    "unique_tracking_ids": 2,
+    "unique_track_generations": 2,
+    "worker_frame_observations": 272,
+    "helmet_observations": {
+        "unknown": 113,
+        "present_evidence": 150,
+        "missing_evidence": 7,
+        "conflicting_evidence": 2
+    },
+    "vest_observations": {
+        "present_evidence": 265,
+        "unknown": 7
+    },
+    "helmet_compliance_states": {
+        "unknown": 115,
+        "pending_compliance": 42,
+        "compliant": 108,
+        "pending_violation": 7
+    },
+    "vest_compliance_states": {
+        "pending_compliance": 112,
+        "unknown": 7,
+        "compliant": 153
+    },
+    "unassigned_ppe_reasons": {
+        "low_person_confidence": 2,
+        "no_matching_person": 12,
+        "ambiguous_association": 2,
+        "matched_untracked_person": 1
+    },
+    "retired_workers": 0,
+    "incidents_total": 0,
+    "incidents_by_category": {},
+    "incident_closure_reasons": {},
+    "recovered_incidents": 0,
+    "notification_suppressed_count": 0,
+    "peak_active_incidents": 0,
+    "active_incidents_before_session_end": 0,
+    "active_incidents_after_session_end": 0,
+    "compliance_update_mean_ms": 0.0226,
+    "compliance_update_peak_ms": 0.0371,
+    "incidents": [],
+    "note": "Model-based potential PPE violations. Engineering thresholds are not validated safety standards. Human review is required."
+}

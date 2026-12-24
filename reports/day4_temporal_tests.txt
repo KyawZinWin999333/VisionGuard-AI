@@ -1,0 +1,30 @@
+test_01_missing_confirmation_boundary (test_compliance.TestTemporalCompliance.test_01_missing_confirmation_boundary) ... ok
+test_02_transient_missing_evidence (test_compliance.TestTemporalCompliance.test_02_transient_missing_evidence) ... ok
+test_03_uncertainty_interrupts_missing_streak (test_compliance.TestTemporalCompliance.test_03_uncertainty_interrupts_missing_streak) ... ok
+test_04_uncertain_evidence_never_confirms_violation (test_compliance.TestTemporalCompliance.test_04_uncertain_evidence_never_confirms_violation) ... ok
+test_05_persistent_violation_no_duplicates (test_compliance.TestTemporalCompliance.test_05_persistent_violation_no_duplicates) ... ok
+test_06_recovery_confirmation (test_compliance.TestTemporalCompliance.test_06_recovery_confirmation) ... ok
+test_07_uncertainty_interrupts_recovery (test_compliance.TestTemporalCompliance.test_07_uncertainty_interrupts_recovery) ... ok
+test_08_initial_compliance_requires_confirmation (test_compliance.TestTemporalCompliance.test_08_initial_compliance_requires_confirmation) ... ok
+test_09_timestamp_gap_interrupts_missing_evidence (test_compliance.TestTemporalCompliance.test_09_timestamp_gap_interrupts_missing_evidence) ... ok
+test_10_timestamp_gap_interrupts_recovery (test_compliance.TestTemporalCompliance.test_10_timestamp_gap_interrupts_recovery) ... ok
+test_11_absent_worker_interrupts_evidence (test_compliance.TestTemporalCompliance.test_11_absent_worker_interrupts_evidence) ... ok
+test_12_different_processing_fps (test_compliance.TestTemporalCompliance.test_12_different_processing_fps) ... ok
+test_13_irregular_frame_intervals (test_compliance.TestTemporalCompliance.test_13_irregular_frame_intervals) ... ok
+test_14_duplicate_timestamps_do_not_add_duration (test_compliance.TestTemporalCompliance.test_14_duplicate_timestamps_do_not_add_duration) ... ok
+test_15_multiple_workers_are_independent (test_compliance.TestTemporalCompliance.test_15_multiple_workers_are_independent) ... ok
+test_16_helmet_and_vest_are_independent (test_compliance.TestTemporalCompliance.test_16_helmet_and_vest_are_independent) ... ok
+test_17_tracking_loss_is_not_recovery (test_compliance.TestTemporalCompliance.test_17_tracking_loss_is_not_recovery) ... ok
+test_18_reused_tracking_id_gets_new_generation (test_compliance.TestTemporalCompliance.test_18_reused_tracking_id_gets_new_generation) ... ok
+test_19_cooldown_does_not_hide_new_incidents (test_compliance.TestTemporalCompliance.test_19_cooldown_does_not_hide_new_incidents) ... ok
+test_20_zero_cooldown_disables_suppression (test_compliance.TestTemporalCompliance.test_20_zero_cooldown_disables_suppression) ... ok
+test_21_invalid_timestamps_are_rejected (test_compliance.TestTemporalCompliance.test_21_invalid_timestamps_are_rejected) ... ok
+test_22_invalid_frames_do_not_corrupt_state (test_compliance.TestTemporalCompliance.test_22_invalid_frames_do_not_corrupt_state) ... ok
+test_23_session_termination_and_isolation (test_compliance.TestTemporalCompliance.test_23_session_termination_and_isolation) ... ok
+test_24_real_association_interface (test_compliance.TestTemporalCompliance.test_24_real_association_interface) ... ok
+test_25_configuration_validation (test_compliance.TestTemporalCompliance.test_25_configuration_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 3.633s
+
+OK

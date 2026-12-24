@@ -1,0 +1,104 @@
+{
+    "source": "webcam_0",
+    "model": "ppe_v2a_960_best.pt",
+    "inference_size": 960,
+    "camera_width": 1280,
+    "camera_height": 720,
+    "timestamp_source": "time.monotonic",
+    "first_observation_timestamp": 0.34399999999732245,
+    "last_observation_timestamp": 11.327999999994063,
+    "observed_time_span_seconds": 10.984,
+    "session_end_reason": "frame_limit",
+    "monitoring_seconds": 11.355,
+    "pipeline_fps": 26.421,
+    "session_id": "b0b552b6e4074b40b443f57ce856d886",
+    "time_basis": "monotonic",
+    "compliance_config": {
+        "missing_confirmation_seconds": 2.0,
+        "recovery_confirmation_seconds": 1.0,
+        "incident_cooldown_seconds": 10.0,
+        "stale_worker_timeout_seconds": 5.0,
+        "max_evidence_gap_seconds": 0.5
+    },
+    "frames_processed": 300,
+    "unique_tracking_ids": 11,
+    "unique_track_generations": 11,
+    "worker_frame_observations": 515,
+    "helmet_observations": {
+        "missing_evidence": 240,
+        "unknown": 275
+    },
+    "vest_observations": {
+        "unknown": 386,
+        "missing_evidence": 129
+    },
+    "helmet_compliance_states": {
+        "pending_violation": 238,
+        "unknown": 274,
+        "violation_active": 3
+    },
+    "vest_compliance_states": {
+        "unknown": 385,
+        "pending_violation": 127,
+        "violation_active": 3
+    },
+    "unassigned_ppe_reasons": {
+        "ambiguous_association": 259,
+        "matched_untracked_person": 21,
+        "no_matching_person": 328,
+        "low_person_confidence": 22
+    },
+    "retired_workers": 7,
+    "incidents_total": 2,
+    "incidents_by_category": {
+        "helmet": 1,
+        "vest": 1
+    },
+    "incident_closure_reasons": {
+        "session_ended": 2
+    },
+    "recovered_incidents": 0,
+    "notification_suppressed_count": 0,
+    "peak_active_incidents": 2,
+    "active_incidents_before_session_end": 2,
+    "active_incidents_after_session_end": 0,
+    "compliance_update_mean_ms": 0.0241,
+    "compliance_update_peak_ms": 0.0781,
+    "incidents": [
+        {
+            "incident_id": "b0b552b6e4074b40b443f57ce856d886:000001",
+            "session_id": "b0b552b6e4074b40b443f57ce856d886",
+            "track_id": 2,
+            "track_generation": 1,
+            "category": "helmet",
+            "time_basis": "monotonic",
+            "first_missing_at": 4.625,
+            "confirmed_at": 6.625,
+            "status": "closed",
+            "closed_at": 11.327999999994063,
+            "closure_reason": "session_ended",
+            "confirmation_duration_seconds": 2.0,
+            "active_duration_seconds": 4.702999999994063,
+            "recovered": false,
+            "notification_suppressed": false
+        },
+        {
+            "incident_id": "b0b552b6e4074b40b443f57ce856d886:000002",
+            "session_id": "b0b552b6e4074b40b443f57ce856d886",
+            "track_id": 2,
+            "track_generation": 1,
+            "category": "vest",
+            "time_basis": "monotonic",
+            "first_missing_at": 4.625,
+            "confirmed_at": 6.625,
+            "status": "closed",
+            "closed_at": 11.327999999994063,
+            "closure_reason": "session_ended",
+            "confirmation_duration_seconds": 2.0,
+            "active_duration_seconds": 4.702999999994063,
+            "recovered": false,
+            "notification_suppressed": false
+        }
+    ],
+    "note": "Model-based potential PPE violations. Engineering thresholds are not validated safety standards. Human review is required."
+}

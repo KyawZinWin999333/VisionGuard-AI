@@ -2,7 +2,7 @@
 import argparse
 import json
 import math
-from collections import Counter
+
 from pathlib import Path
 from time import perf_counter
 
@@ -16,8 +16,18 @@ from visionguard.tracking_visualization import (
     draw_tracked_detections,
 )
 
-from visionguard.association_visualization import (
-    draw_observation_panel,
+from visionguard.compliance import (
+    TemporalComplianceEngine,
+)
+
+from visionguard.incidents import TimeBasis
+
+from visionguard.compliance_visualization import (
+    draw_compliance_panel,
+)
+
+from visionguard.compliance_reporting import (
+    MonitoringStatistics,
 )
 
 
@@ -28,16 +38,44 @@ DEFAULT_SOURCE = (
 )
 
 OUTPUT_DIR = (
-    ROOT / "runs" / "detect" / "day3_monitoring"
+    ROOT / "runs" / "detect" / "day4_monitoring"
 )
 
 REPORT_DIR = ROOT / "reports"
 
 
+def read_media_timestamp(
+    cap,
+    previous: float | None,
+) -> float:
+    """Read and validate the current video media timestamp."""
+
+    timestamp = cap.get(cv2.CAP_PROP_POS_MSEC) / 1000.0
+
+    if not math.isfinite(timestamp) or timestamp < 0:
+
+        raise RuntimeError(
+            f"Invalid video media timestamp: {timestamp}"
+        )
+
+    if previous is not None and timestamp <= previous:
+
+        raise RuntimeError(
+            "Video media timestamps did not advance. "
+            f"Previous={previous:.6f}s, "
+            f"Current={timestamp:.6f}s. "
+            "Cannot make reliable temporal decisions."
+        )
+
+    return timestamp
+
+
 def main():
 
     parser = argparse.ArgumentParser(
-        description="VisionGuard AI integrated PPE monitoring"
+        description=(
+            "VisionGuard AI temporal PPE video monitoring"
+        )
     )
 
     parser.add_argument(
@@ -71,35 +109,36 @@ def main():
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
 
     output_path = OUTPUT_DIR / (
-        f"{args.source.stem}_{args.imgsz}_monitored.mp4"
+        f"{args.source.stem}_{args.imgsz}_compliance.mp4"
     )
 
     report_path = REPORT_DIR / (
-        f"day3_association_{args.source.stem}_{args.imgsz}.json"
+        f"day4_video_monitor_{args.source.stem}_{args.imgsz}.json"
     )
 
     if output_path.resolve() == args.source.resolve():
         raise RuntimeError("Cannot overwrite source video")
 
-    print("\n=== VISIONGUARD AI: PPE MONITORING ===")
+    print("\n=== VISIONGUARD AI: TEMPORAL VIDEO MONITORING ===")
 
-    # Load independent services
     detector = PPEDetectionService()
     tracker = PersonTrackingService()
     associator = PPEAssociationService()
+
+    engine = TemporalComplianceEngine(
+        time_basis=TimeBasis.MEDIA,
+    )
+
+    stats = MonitoringStatistics()
 
     cap = cv2.VideoCapture(str(args.source))
 
     writer = None
 
-    frame_count = 0
-    worker_observations = 0
+    first_media_timestamp = None
+    last_media_timestamp = None
 
-    track_ids = set()
-
-    helmet_counts = Counter()
-    vest_counts = Counter()
-    unassigned_reasons = Counter()
+    session_end_reason = "frame_limit"
 
     try:
 
@@ -114,33 +153,53 @@ def main():
         print(f"Source: {args.source.name}")
         print(f"Source FPS: {source_fps:.2f}")
         print(f"Inference size: {args.imgsz}")
+        print(f"Session ID: {engine.session_id}")
+        print("Time basis: Video media timestamps")
 
         start = perf_counter()
 
-        while frame_count < args.max_frames:
+        while stats.frame_count < args.max_frames:
 
             success, frame = cap.read()
 
             if not success:
+                session_end_reason = "capture_read_ended"
                 break
 
-            # 1. Detect all PPE classes
+            timestamp = read_media_timestamp(
+                cap,
+                last_media_timestamp,
+            )
+
+            # 1. Detect PPE classes.
             result = detector.detect(
                 frame,
                 imgsz=args.imgsz,
                 conf=0.10,
             )
 
-            # 2. Track people
+            # 2. Track workers.
             tracks = tracker.update(result)
 
-            # 3. Associate PPE evidence
+            # 3. Associate PPE evidence.
             observations = associator.associate(
                 result,
                 tracks,
             )
 
-            # 4. Draw tracked objects
+            # 4. Apply temporal compliance logic.
+            compliance_start = perf_counter()
+
+            compliance = engine.update(
+                observations,
+                timestamp=timestamp,
+            )
+
+            compliance_seconds = (
+                perf_counter() - compliance_start
+            )
+
+            # 5. Draw tracked objects.
             annotated = draw_tracked_detections(
                 frame,
                 result,
@@ -148,13 +207,14 @@ def main():
                 display_conf=0.25,
             )
 
-            # 5. Add worker evidence panel
-            monitored = draw_observation_panel(
+            # 6. Draw temporal compliance panel.
+            monitored = draw_compliance_panel(
                 annotated,
                 observations,
+                compliance,
             )
 
-            # Initialize video writer
+            # 7. Initialize output writer.
             if writer is None:
 
                 height, width = monitored.shape[:2]
@@ -171,36 +231,56 @@ def main():
                         "Cannot initialize video writer"
                     )
 
-            # 6. Save monitored frame
             writer.write(monitored)
 
-            frame_count += 1
+            if first_media_timestamp is None:
+                first_media_timestamp = timestamp
 
-            # 7. Collect observation statistics
-            for worker in observations.workers:
+            last_media_timestamp = timestamp
 
-                track_ids.add(worker.track_id)
+            # 8. Record frame-level and temporal statistics.
+            stats.observe(
+                observations,
+                compliance,
+                compliance_seconds,
+            )
 
-                worker_observations += 1
-
-                helmet_counts[worker.helmet.status] += 1
-
-                vest_counts[worker.vest.status] += 1
-
-            for item in observations.unassigned:
-                unassigned_reasons[item.reason] += 1
-
-            if frame_count % 30 == 0:
+            # 9. Record incident lifecycle events.
+            for incident in compliance.created_incidents:
 
                 print(
-                    f"Frame {frame_count}: "
-                    f"{len(tracks)} active tracks, "
-                    f"{len(observations.unassigned)} "
-                    f"unassigned PPE detections"
+                    f"[INCIDENT RECORDED] "
+                    f"Worker #{incident.track_id} | "
+                    f"{incident.category.value} | "
+                    f"Media time={incident.confirmed_at:.2f}s | "
+                    f"Notification suppressed="
+                    f"{incident.notification_suppressed}"
                 )
 
-        if frame_count == 0:
-            raise RuntimeError("No frames processed")
+            for incident in compliance.closed_incidents:
+
+                print(
+                    f"[INCIDENT CLOSED] "
+                    f"Worker #{incident.track_id} | "
+                    f"{incident.category.value} | "
+                    f"{incident.closure_reason.value}"
+                )
+
+            if stats.frame_count % 30 == 0:
+
+                print(
+                    f"Frame {stats.frame_count} | "
+                    f"Media time={timestamp:.2f}s | "
+                    f"Workers={len(tracks)} | "
+                    f"Active incidents="
+                    f"{len(compliance.active_incidents)}"
+                )
+
+    except KeyboardInterrupt:
+
+        session_end_reason = "keyboard_interrupt"
+
+        print("\nMonitoring interrupted by user.")
 
     finally:
 
@@ -209,34 +289,52 @@ def main():
         if writer is not None:
             writer.release()
 
+        active_before_end = len(engine.active_incidents)
+
+        # Session termination is not confirmed recovery.
+        engine.end_session()
+
+    if stats.frame_count == 0:
+        raise RuntimeError("No frames processed")
+
     elapsed = perf_counter() - start
 
-    if not output_path.is_file() or output_path.stat().st_size == 0:
+    if (
+        not output_path.is_file()
+        or output_path.stat().st_size == 0
+    ):
         raise RuntimeError("Monitoring video was not saved")
 
     summary = {
         "source": args.source.name,
         "model": detector.model_path.name,
+
         "inference_size": args.imgsz,
-        "frames_processed": frame_count,
-        "unique_tracking_ids": len(track_ids),
-        "worker_frame_observations": worker_observations,
 
-        "helmet_observations": dict(helmet_counts),
-        "vest_observations": dict(vest_counts),
+        "source_fps": source_fps,
 
-        "unassigned_ppe_reasons": dict(
-            unassigned_reasons
-        ),
+        "timestamp_source": "CAP_PROP_POS_MSEC",
 
-        "pipeline_fps": round(
-            frame_count / elapsed,
+        "first_media_timestamp": first_media_timestamp,
+        "last_media_timestamp": last_media_timestamp,
+
+        "observed_media_span_seconds": round(
+            last_media_timestamp - first_media_timestamp,
             3,
         ),
 
-        "note": (
-            "Frame-level evidence only. "
-            "No confirmed safety violations."
+        "session_end_reason": session_end_reason,
+
+        "processing_seconds": round(elapsed, 3),
+
+        "pipeline_fps": round(
+            stats.frame_count / elapsed,
+            3,
+        ),
+
+        **stats.build_summary(
+            engine,
+            active_before_end,
         ),
     }
 
@@ -245,14 +343,14 @@ def main():
         encoding="utf-8",
     )
 
-    print("\n=== PPE MONITORING SUMMARY ===")
+    print("\n=== TEMPORAL VIDEO MONITORING SUMMARY ===")
 
     print(json.dumps(summary, indent=4))
 
     print(f"\nSaved video: {output_path}")
     print(f"Saved report: {report_path}")
 
-    print("\n=== PPE MONITORING COMPLETED ===")
+    print("\n=== VIDEO MONITORING COMPLETED ===")
 
 
 if __name__ == "__main__":

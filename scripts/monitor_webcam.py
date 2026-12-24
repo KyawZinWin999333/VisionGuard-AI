@@ -1,9 +1,8 @@
-
-import argparse
+﻿import argparse
 import json
-from collections import Counter
+
 from pathlib import Path
-from time import perf_counter
+from time import perf_counter, monotonic
 
 import cv2
 
@@ -15,8 +14,18 @@ from visionguard.tracking_visualization import (
     draw_tracked_detections,
 )
 
-from visionguard.association_visualization import (
-    draw_observation_panel,
+from visionguard.compliance import (
+    TemporalComplianceEngine,
+)
+
+from visionguard.incidents import TimeBasis
+
+from visionguard.compliance_visualization import (
+    draw_compliance_panel,
+)
+
+from visionguard.compliance_reporting import (
+    MonitoringStatistics,
 )
 
 
@@ -24,13 +33,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 REPORT_DIR = ROOT / "reports"
 
-WINDOW_NAME = "VisionGuard AI - Live Worker Monitoring"
+WINDOW_NAME = "VisionGuard AI - Live Temporal Compliance"
 
 
 def main():
 
     parser = argparse.ArgumentParser(
-        description="VisionGuard AI integrated webcam monitoring"
+        description=(
+            "VisionGuard AI temporal webcam monitoring"
+        )
     )
 
     parser.add_argument(
@@ -57,23 +68,27 @@ def main():
     if args.max_frames <= 0:
         raise ValueError("Maximum frames must be positive")
 
-    print("\n=== VISIONGUARD AI: LIVE PPE MONITORING ===")
+    print("\n=== VISIONGUARD AI: LIVE TEMPORAL MONITORING ===")
 
     detector = PPEDetectionService()
     tracker = PersonTrackingService()
     associator = PPEAssociationService()
 
+    engine = TemporalComplianceEngine(
+        time_basis=TimeBasis.MONOTONIC,
+    )
+
+    stats = MonitoringStatistics()
+
     cap = cv2.VideoCapture(args.camera)
 
-    frame_count = 0
-    worker_observations = 0
+    start = None
+    elapsed = 0.0
 
-    track_ids = set()
+    first_timestamp = None
+    last_timestamp = None
 
-    helmet_counts = Counter()
-    vest_counts = Counter()
-
-    unassigned_reasons = Counter()
+    session_end_reason = "frame_limit"
 
     try:
 
@@ -88,20 +103,31 @@ def main():
             cv2.WINDOW_NORMAL,
         )
 
+        print(f"Session ID: {engine.session_id}")
+        print("Time basis: Monotonic clock")
         print("Live monitoring started")
         print("Press Q or ESC to exit")
 
         start = perf_counter()
 
-        while frame_count < args.max_frames:
+        session_origin = monotonic()
+
+        while stats.frame_count < args.max_frames:
 
             success, frame = cap.read()
 
             if not success:
+
+                session_end_reason = "capture_read_failed"
+
                 print("Cannot read camera frame")
+
                 break
 
-            if frame_count == 0:
+            # Record frame delivery time before AI processing.
+            timestamp = monotonic() - session_origin
+
+            if stats.frame_count == 0:
 
                 height, width = frame.shape[:2]
 
@@ -109,32 +135,46 @@ def main():
                     f"Camera resolution: {width} x {height}"
                 )
 
-            # Step 1: AI detection
+            # 1. AI detection.
             result = detector.detect(
                 frame,
                 imgsz=args.imgsz,
                 conf=0.10,
             )
 
-            # Step 2: Person tracking
+            # 2. Person tracking.
             tracks = tracker.update(result)
 
-            # Step 3: Worker-level PPE association
+            # 3. Worker-level PPE association.
             observations = associator.associate(
                 result,
                 tracks,
             )
 
-            # Step 4: Visualization
+            # 4. Temporal compliance.
+            compliance_start = perf_counter()
+
+            compliance = engine.update(
+                observations,
+                timestamp=timestamp,
+            )
+
+            compliance_seconds = (
+                perf_counter() - compliance_start
+            )
+
+            # 5. Draw tracked detections.
             annotated = draw_tracked_detections(
                 frame,
                 result,
                 tracks,
             )
 
-            monitored = draw_observation_panel(
+            # 6. Draw temporal compliance panel.
+            monitored = draw_compliance_panel(
                 annotated,
                 observations,
+                compliance,
             )
 
             cv2.imshow(
@@ -144,24 +184,54 @@ def main():
 
             key = cv2.waitKey(1) & 0xFF
 
-            frame_count += 1
+            if first_timestamp is None:
+                first_timestamp = timestamp
 
-            # Step 5: Collect observation statistics
-            for worker in observations.workers:
+            last_timestamp = timestamp
 
-                track_ids.add(worker.track_id)
+            # 7. Collect monitoring statistics.
+            stats.observe(
+                observations,
+                compliance,
+                compliance_seconds,
+            )
 
-                worker_observations += 1
+            # 8. Report incident lifecycle events.
+            for incident in compliance.created_incidents:
 
-                helmet_counts[worker.helmet.status] += 1
+                print(
+                    f"[INCIDENT RECORDED] "
+                    f"Worker #{incident.track_id} | "
+                    f"{incident.category.value} | "
+                    f"Session time="
+                    f"{incident.confirmed_at:.2f}s | "
+                    f"Notification suppressed="
+                    f"{incident.notification_suppressed}"
+                )
 
-                vest_counts[worker.vest.status] += 1
+            for incident in compliance.closed_incidents:
 
-            for item in observations.unassigned:
+                print(
+                    f"[INCIDENT CLOSED] "
+                    f"Worker #{incident.track_id} | "
+                    f"{incident.category.value} | "
+                    f"{incident.closure_reason.value}"
+                )
 
-                unassigned_reasons[item.reason] += 1
+            if stats.frame_count % 30 == 0:
+
+                print(
+                    f"Frame {stats.frame_count} | "
+                    f"Time={timestamp:.2f}s | "
+                    f"Workers={len(tracks)} | "
+                    f"Active incidents="
+                    f"{len(compliance.active_incidents)}"
+                )
 
             if key in (ord("q"), ord("Q"), 27):
+
+                session_end_reason = "user_exit"
+
                 break
 
             try:
@@ -170,52 +240,73 @@ def main():
                     WINDOW_NAME,
                     cv2.WND_PROP_VISIBLE,
                 ) < 1:
+
+                    session_end_reason = "window_closed"
+
                     break
 
             except cv2.error:
+
+                session_end_reason = "window_unavailable"
+
                 break
 
-        elapsed = perf_counter() - start
+    except KeyboardInterrupt:
+
+        session_end_reason = "keyboard_interrupt"
+
+        print("\nMonitoring interrupted by user.")
 
     finally:
 
+        if start is not None:
+
+            elapsed = perf_counter() - start
+
         cap.release()
+
         cv2.destroyAllWindows()
 
-    if frame_count == 0:
+        active_before_end = len(engine.active_incidents)
+
+        # Close unresolved incidents without assuming recovery.
+        engine.end_session()
+
+    if stats.frame_count == 0:
         raise RuntimeError("No webcam frames processed")
 
     summary = {
         "source": f"webcam_{args.camera}",
         "model": detector.model_path.name,
+
         "inference_size": args.imgsz,
 
         "camera_width": width,
         "camera_height": height,
 
-        "frames_processed": frame_count,
+        "timestamp_source": "time.monotonic",
+
+        "first_observation_timestamp": first_timestamp,
+
+        "last_observation_timestamp": last_timestamp,
+
+        "observed_time_span_seconds": round(
+            last_timestamp - first_timestamp,
+            3,
+        ),
+
+        "session_end_reason": session_end_reason,
 
         "monitoring_seconds": round(elapsed, 3),
 
         "pipeline_fps": round(
-            frame_count / elapsed,
+            stats.frame_count / elapsed,
             3,
         ),
 
-        "unique_tracking_ids": len(track_ids),
-
-        "worker_frame_observations": worker_observations,
-
-        "helmet_observations": dict(helmet_counts),
-        "vest_observations": dict(vest_counts),
-
-        "unassigned_ppe_reasons": dict(
-            unassigned_reasons
-        ),
-
-        "note": (
-            "Frame-level evidence only. "
-            "No confirmed safety violations."
+        **stats.build_summary(
+            engine,
+            active_before_end,
         ),
     }
 
@@ -225,7 +316,7 @@ def main():
     )
 
     report_path = REPORT_DIR / (
-        f"day3_live_monitor_{args.imgsz}.json"
+        f"day4_live_monitor_{args.imgsz}.json"
     )
 
     report_path.write_text(
@@ -233,7 +324,7 @@ def main():
         encoding="utf-8",
     )
 
-    print("\n=== LIVE MONITORING SUMMARY ===")
+    print("\n=== LIVE TEMPORAL MONITORING SUMMARY ===")
 
     print(json.dumps(summary, indent=4))
 
