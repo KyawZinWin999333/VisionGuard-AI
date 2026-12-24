@@ -48,3 +48,7 @@ Thumbs.db
 /reports/test_evaluation.json
 
 /data/
+
+# Local test videos and generated previews
+/assets/video_test/
+/reports/annotation_preview_v3.jpg

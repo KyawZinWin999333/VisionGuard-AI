@@ -1,0 +1,73 @@
+{
+    "model": "ppe_v2a_960_best.pt",
+    "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "pytorch": "2.12.0+cu130",
+    "ultralytics": "8.4.254",
+    "opencv": "5.1.0",
+    "source": "worker_video.mp4",
+    "source_sha256": "df2f645caad8d90eee93ad1c5b012de4394981e5eeabd92e37bfc16101ea2fa4",
+    "imgsz": 960,
+    "confidence_threshold": 0.25,
+    "warmup_frames": 20,
+    "repeats": 3,
+    "total_measured_frames": 450,
+    "inference_ms": {
+        "mean": 8.484,
+        "p95": 13.553
+    },
+    "service_ms": {
+        "mean": 12.627,
+        "p95": 18.915
+    },
+    "pipeline_ms": {
+        "mean": 18.326,
+        "p95": 24.671
+    },
+    "pipeline_fps": 54.568,
+    "gpu_memory_mib": {
+        "baseline_allocated": 52.389,
+        "peak_allocated": 105.303,
+        "peak_reserved": 146.0
+    },
+    "runs": [
+        {
+            "run": 1,
+            "frames": 150,
+            "pipeline_fps": 52.834,
+            "inference_ms": {
+                "mean": 9.112,
+                "p95": 14.486
+            },
+            "service_ms": {
+                "mean": 13.38,
+                "p95": 19.336
+            }
+        },
+        {
+            "run": 2,
+            "frames": 150,
+            "pipeline_fps": 50.549,
+            "inference_ms": {
+                "mean": 9.457,
+                "p95": 14.813
+            },
+            "service_ms": {
+                "mean": 13.855,
+                "p95": 19.955
+            }
+        },
+        {
+            "run": 3,
+            "frames": 150,
+            "pipeline_fps": 61.471,
+            "inference_ms": {
+                "mean": 6.884,
+                "p95": 8.222
+            },
+            "service_ms": {
+                "mean": 10.645,
+                "p95": 12.047
+            }
+        }
+    ]
+}
