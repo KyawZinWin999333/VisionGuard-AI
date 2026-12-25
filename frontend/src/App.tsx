@@ -440,7 +440,7 @@ function Workspace() {
       <aside className={`sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
         <div className="brand">
           <div className="brand-icon">
-            <ShieldCheck size={28} />
+            <img src="/visionguard-logo.svg" width={40} height={40} alt="" />
           </div>
 
           <div>

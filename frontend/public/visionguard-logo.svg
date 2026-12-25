@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="VisionGuard AI">
+  <path d="M32 5 55 14v17c0 13-9 23-23 28C18 54 9 44 9 31V14Z" fill="#102b35" stroke="#2dd4bf" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M15.5 31c5.2-6.9 10.7-10.5 16.5-10.5S43.3 24.1 48.5 31C43.3 37.9 37.8 41.5 32 41.5S20.7 37.9 15.5 31Z" fill="#99f6e4"/>
+  <circle cx="32" cy="31" r="7" fill="#102b35"/>
+  <circle cx="34" cy="29" r="2" fill="#2dd4bf"/>
+</svg>
