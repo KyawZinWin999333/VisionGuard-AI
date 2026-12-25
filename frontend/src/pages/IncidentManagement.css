@@ -1,0 +1,253 @@
+
+.incident-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filter-field label,
+.review-form label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.incident-control {
+  width: 100%;
+  padding: 11px 12px;
+  background: #0e1627;
+  border: 1px solid #304059;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #f8fafc;
+}
+
+.incident-control:focus {
+  outline: 1px solid #2dd4bf;
+  border-color: #2dd4bf;
+}
+
+.incident-search {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.incident-search .filter-field {
+  flex: 1;
+  min-width: 200px;
+}
+
+.incident-table-wrapper {
+  overflow-x: auto;
+  margin: 10px 0;
+}
+
+.incident-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.incident-table th {
+  padding: 14px 12px;
+  background: #0e1627;
+  color: #94a3b8;
+  text-align: left;
+  font-weight: 500;
+}
+
+.incident-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #233044;
+  font-variant-numeric: tabular-nums;
+}
+
+.incident-tag {
+  display: inline-flex;
+  width: fit-content;
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  background: #263245;
+  color: #cbd5e1;
+}
+
+.incident-tag-active {
+  background: #3b2028;
+  color: #fca5a5;
+}
+
+.incident-tag-confirmed {
+  background: #17352d;
+  color: #86efac;
+}
+
+.incident-tag-pending {
+  background: #3b3020;
+  color: #fcd34d;
+}
+
+.incident-tag-dismissed,
+.incident-tag-closed {
+  background: #263245;
+  color: #cbd5e1;
+}
+
+.incident-empty {
+  min-height: 300px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  text-align: center;
+}
+
+.incident-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 18px;
+  background: #153332;
+  color: #2dd4bf;
+}
+
+.incident-empty h3 {
+  font-size: 19px;
+  font-weight: 650;
+}
+
+.incident-empty p {
+  max-width: 450px;
+  font-size: 13px;
+  color: #94a3b8;
+  line-height: 1.6;
+}
+
+.incident-empty small {
+  font-size: 11px;
+  color: #94a3b8;
+  max-width: 450px;
+}
+
+.incident-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.incident-pagination > div {
+  display: flex;
+  gap: 8px;
+}
+
+.incident-section-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.incident-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.incident-detail-grid > div {
+  background: #0e1627;
+  border: 1px solid #233044;
+  border-radius: 10px;
+  padding: 18px;
+  min-width: 0;
+}
+
+.incident-detail-grid h3 {
+  color: #e2e8f0;
+  font-size: 14px;
+  font-weight: 650;
+  margin-bottom: 12px;
+}
+
+.incident-detail-grid .data-row strong {
+  overflow-wrap: anywhere;
+}
+
+.break-id {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.review-form textarea {
+  resize: vertical;
+}
+
+.incident-save {
+  min-height: 42px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  background: #2dd4bf;
+  color: #052e2b;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.incident-save:hover:not(:disabled) {
+  background: #5eead4;
+}
+
+.evidence-section {
+  margin-top: 24px;
+}
+
+.incident-detail > .panel-note {
+  margin-top: 16px;
+}
+
+@media (max-width: 1100px) {
+  .incident-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .incident-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .incident-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .incident-search {
+    align-items: stretch;
+  }
+
+  .incident-search .filter-field {
+    flex-basis: 100%;
+  }
+}

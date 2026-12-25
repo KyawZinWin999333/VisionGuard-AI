@@ -1,0 +1,17 @@
+﻿Backend health: ok
+Frontend API proxy health: ok
+Selected model weights reported available
+Read-only model, analytics, session, incident and live endpoints: passed
+OpenAPI paths: 18
+OpenAPI operations: 19
+Frontend app-shell HTTP checks: 8/8
+Post-optimization browser route smoke checks: user-confirmed
+Recorded sessions at validation: 11
+Processed frames at validation: 5141
+Recorded potential incidents at validation: 4
+Supported camera indices: 4
+Local video sources: 3
+Monitoring controller status: idle
+Production JS chunks: 13
+Largest JavaScript chunk: 451.47 kB (uncompressed)
+No Vite chunk-size warning was detected in the build output.

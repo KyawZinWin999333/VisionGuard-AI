@@ -1,6 +1,5 @@
 
 import logging
-from threading import BoundedSemaphore
 
 from fastapi import (
     APIRouter,
@@ -18,6 +17,8 @@ from backend.schemas.detection import (
     InferenceTimingsRead,
 )
 
+from backend.services.inference_gate import INFERENCE_SLOT as _inference_slot
+
 from backend.services.image_detection import (
     MAX_IMAGE_BYTES,
     ImageValidationError,
@@ -30,7 +31,6 @@ logger = logging.getLogger(__name__)
 
 MAX_REQUEST_BYTES = MAX_IMAGE_BYTES + 64 * 1024
 
-_inference_slot = BoundedSemaphore(1)
 
 
 class LimitedUploadRoute(APIRoute):
