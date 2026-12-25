@@ -1,5 +1,6 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { api } from './api'
+import './Responsive.css'
 
 import {
   BrowserRouter,
@@ -394,6 +395,58 @@ function Overview({
 function Workspace() {
   const location = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const sidebarRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const media = window.matchMedia('(max-width: 1024px)')
+    if (!media.matches) return
+    const drawer = sidebarRef.current
+    if (!drawer) return
+
+    drawer.querySelector<HTMLButtonElement>('.vg-close-navigation')?.focus()
+
+    function handleKey(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        setMenuOpen(false)
+        menuButtonRef.current?.focus()
+        return
+      }
+      if (event.key !== 'Tab') return
+      const items = Array.from(drawer?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex="0"]'
+      ) ?? []).filter(item => item.getClientRects().length > 0)
+      const first = items[0]
+      const last = items[items.length - 1]
+      if (!first || !last) return
+      const outside = !drawer?.contains(document.activeElement)
+      if (event.shiftKey && (outside || document.activeElement === first)) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && (outside || document.activeElement === last)) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+
+    function handleResize(event: MediaQueryListEvent) {
+      if (!event.matches) setMenuOpen(false)
+    }
+
+    window.addEventListener('keydown', handleKey)
+    media.addEventListener('change', handleResize)
+    return () => {
+      window.removeEventListener('keydown', handleKey)
+      media.removeEventListener('change', handleResize)
+    }
+  }, [menuOpen])
+
+  function closeNavigation() {
+    setMenuOpen(false)
+    menuButtonRef.current?.focus()
+  }
   const [data, setData] = useState<DashboardData | null>(null)
   const [refreshKey, setRefreshKey] = useState(0)
 
@@ -428,16 +481,30 @@ function Workspace() {
 
   return (
     <div className="app-shell">
+      <a className="vg-skip-link" href="#main-content">Skip to main content</a>
       {menuOpen && (
         <button
           type="button"
           className="mobile-overlay"
           aria-label="Close navigation"
-          onClick={() => setMenuOpen(false)}
+          tabIndex={-1}
+          onClick={closeNavigation}
         />
       )}
 
-      <aside className={`sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
+      <aside
+        id="workspace-navigation"
+        ref={sidebarRef}
+        className={`sidebar ${menuOpen ? 'sidebar-open' : ''}`}
+      >
+        <button
+          type="button"
+          className="vg-close-navigation"
+          aria-label="Close navigation"
+          onClick={closeNavigation}
+        >
+          <X size={20} />
+        </button>
         <div className="brand">
           <div className="brand-icon">
             <img src="/visionguard-logo.svg" width={40} height={40} alt="" />
@@ -458,7 +525,12 @@ function Workspace() {
                 key={item.path}
                 to={item.path}
                 end={item.path === '/'}
-                onClick={() => setMenuOpen(false)}
+                onClick={() => {
+                  setMenuOpen(false)
+                  if (window.matchMedia('(max-width: 1024px)').matches) {
+                    requestAnimationFrame(() => document.getElementById('main-content')?.focus())
+                  }
+                }}
                 className={({ isActive }) =>
                   `nav-link ${isActive ? 'nav-active' : ''}`
                 }
@@ -483,6 +555,8 @@ function Workspace() {
             <button
               type="button"
               className="menu-button"
+              ref={menuButtonRef}
+              aria-controls="workspace-navigation"
               aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen(previous => !previous)}
@@ -511,7 +585,7 @@ function Workspace() {
           </div>
         </header>
 
-        <main className="main-content">
+        <main id="main-content" className="main-content" tabIndex={-1}>
           <Suspense fallback={
             <div className="page">
               <div className="panel pending-page" role="status" aria-live="polite">

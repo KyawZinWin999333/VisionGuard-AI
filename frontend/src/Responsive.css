@@ -1,0 +1,128 @@
+/* VisionGuard AI — app-wide responsive and interaction polish.
+   Keep the existing page-level styles and inference visualizations intact. */
+.app-shell .main-area,
+.app-shell .main-content,
+.app-shell .page,
+.app-shell .panel,
+.app-shell .page-heading > *,
+.app-shell .header-title { min-width: 0; }
+.app-shell .page,
+.app-shell .main-content,
+.app-shell .panel { max-width: 100%; }
+.app-shell .page-heading,
+.app-shell .section-heading { overflow-wrap: anywhere; }
+.app-shell .data-row > * { min-width: 0; overflow-wrap: anywhere; }
+.app-shell .brand-icon { flex-shrink: 0; }
+.app-shell .brand-icon img { display: block; width: 40px; height: 40px; object-fit: contain; }
+.app-shell :is(button, a, input, select, textarea, summary, [tabindex="0"]):focus-visible {
+  outline: 2px solid #5eead4; outline-offset: 3px;
+}
+.app-shell button:disabled { cursor: not-allowed; }
+.app-shell .page :is(input, select, textarea) { max-width: 100%; }
+.app-shell .page :is(div, section)[class*="table-scroll"] {
+  min-width: 0; max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain;
+}
+.app-shell .page :is(div, section)[class*="-grid"] > * { min-width: 0; }
+.app-shell .vg-close-navigation { display: none; }
+.app-shell .vg-skip-link {
+  position: fixed; top: 8px; left: 8px; z-index: 1000; transform: translateY(-160%);
+  padding: 12px 16px; border-radius: 8px; color: #082f32; background: #99f6e4;
+  font-size: 14px; font-weight: 700;
+}
+.app-shell .vg-skip-link:focus { transform: none; }
+.app-shell .main-content:focus { outline: none; }
+@media (min-width: 1025px) {
+  .app-shell .mobile-overlay, .app-shell .menu-button { display: none; }
+}
+@media (max-width: 1024px) {
+  .app-shell { display: block; min-width: 0; width: 100%; }
+  .app-shell .main-area { width: 100%; margin: 0; padding-left: 0; min-width: 0; }
+  .app-shell .sidebar {
+    position: fixed; inset: 0 auto 0 0; box-sizing: border-box;
+    width: min(320px, calc(100vw - 32px)); max-width: 100%; height: 100vh; height: 100dvh;
+    z-index: 101; overflow-y: auto; overscroll-behavior: contain;
+    transform: translateX(-100%); visibility: hidden; pointer-events: none;
+    transition: transform 180ms ease, visibility 180ms;
+  }
+  .app-shell .sidebar.sidebar-open {
+    transform: translateX(0); visibility: visible; pointer-events: auto;
+  }
+  .app-shell .sidebar .brand { padding-right: 45px; min-width: 0; }
+  .app-shell .sidebar .brand > div:last-child { min-width: 0; overflow-wrap: anywhere; }
+  .app-shell .sidebar .navigation { flex-shrink: 0; }
+  .app-shell .sidebar .nav-link { min-height: 44px; }
+  .app-shell .vg-close-navigation {
+    display: grid; place-items: center; position: absolute; top: 14px; right: 10px;
+    width: 44px; height: 44px; z-index: 1; border: 1px solid #344257;
+    border-radius: 9px; background: #182334; color: #e2e8f0; cursor: pointer;
+  }
+  .app-shell .mobile-overlay {
+    display: block; position: fixed; inset: 0; width: 100%; height: 100%;
+    z-index: 100; border: 0; background: #020617b8; cursor: pointer;
+  }
+  .app-shell .menu-button {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; flex-shrink: 0; padding: 0;
+    border: 1px solid #344257; border-radius: 8px; background: #182334; color: #e2e8f0;
+  }
+  .app-shell .topbar { width: 100%; box-sizing: border-box; gap: 8px; padding-inline: clamp(12px, 3vw, 24px); }
+  .app-shell .header-title, .app-shell .header-right { gap: 8px; }
+  .app-shell .header-title > span { overflow-wrap: anywhere; }
+  .app-shell .header-right { flex-shrink: 0; }
+  .app-shell .main-content { width: 100%; box-sizing: border-box; padding-inline: clamp(12px, 3vw, 28px); }
+  .app-shell .page { width: 100%; box-sizing: border-box; }
+  .app-shell .page-heading { flex-wrap: wrap; align-items: flex-start; gap: 14px; }
+  .app-shell .page-heading h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.18; }
+  .app-shell .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .app-shell :is(.dashboard-grid, .quick-actions, .live-workspace, .history-detail-grid,
+    .model-two-col, .settings-two-col, .analytics-grid, .image-analysis-grid, .image-workspace-grid,
+    .analysis-grid, .analysis-workspace, .incident-detail-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app-shell .page :is(div, section):has(> table) {
+    max-width: 100%; min-width: 0; overflow-x: auto; overscroll-behavior-inline: contain;
+  }
+  .app-shell .main-content button, .app-shell .main-content .secondary-button { min-height: 44px; }
+  .app-shell .main-content :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+    box-sizing: border-box; min-height: 44px; font-size: 16px;
+  }
+  .app-shell .page img { max-width: 100%; }
+  .app-shell .main-content :is(.live-active-config, .settings-rows) > div > * { min-width: 0; overflow-wrap: anywhere; }
+}
+@media (max-width: 640px) {
+  .app-shell .topbar { min-height: 64px; height: auto; padding-block: 10px; }
+  .app-shell .header-title > span { font-size: 13px; line-height: 1.25; }
+  .app-shell .header-right .local-label { display: none; }
+  .app-shell .connection-badge { font-size: 11px; padding: 6px 8px; white-space: nowrap; }
+  .app-shell .main-content { padding-top: 18px; padding-bottom: 24px; }
+  .app-shell .page-heading { gap: 12px; }
+  .app-shell .page-heading h1 { font-size: clamp(23px, 6vw, 30px); }
+  .app-shell .page-heading p, .app-shell .page :is(.muted, .panel-note) { font-size: 13px; line-height: 1.55; }
+  .app-shell .page .secondary-button { font-size: 13px; }
+  .app-shell .page-heading > :is(button, a) { width: 100%; justify-content: center; }
+  .app-shell .panel { box-sizing: border-box; padding: 15px; border-radius: 12px; }
+  .app-shell .page :is(div, section)[class*="-grid"],
+  .app-shell .page :is(.metrics-grid, .quick-actions, .live-metrics, .history-metrics,
+    .history-filters, .incident-filters, .model-metrics, .model-bench-mini, .model-baseline-artifact,
+    .settings-top-cards, .settings-fields, .settings-deployment-grid, .analytics-trend-summary) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app-shell .page :is(div, section)[class*="-grid"] > * { grid-column: 1 / -1; }
+  /* Existing charts and image overlays retain their own aspect-ratio and position rules. */
+  .app-shell .page :is(.evidence-legend) { grid-template-columns: repeat(2, minmax(0, 1fr)); flex-wrap: wrap; }
+  .app-shell :is(.evidence-heading, .data-row, .history-pagination, .history-section-head,
+    .settings-actions, .analytics-section-head, .model-benchmark-head, .live-feed-footer) { flex-wrap: wrap; }
+  .app-shell .history-pagination > div { flex-wrap: wrap; }
+  .app-shell .page :is(button, .secondary-button) { max-width: 100%; }
+  .app-shell .page :is(.live-control-buttons, .live-limit-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app-shell .page .live-viewport { min-height: 188px; }
+  .app-shell .page .live-feed-empty { padding: 12px; gap: 7px; }
+  .app-shell .page .live-viewport-tag { right: 5px; bottom: 5px; font-size: 10px; }
+  .app-shell .main-footer { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell .sidebar, .app-shell .mobile-overlay { animation: none !important; transition: none !important; }
+  .app-shell .vg-skip-link { transition: none; }
+}
