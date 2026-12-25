@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
 import { api } from './api'
 import './Responsive.css'
 
@@ -8,7 +9,6 @@ import {
   Navigate,
   Route,
   Routes,
-  useLocation,
 } from 'react-router'
 import {
   Activity,
@@ -20,7 +20,7 @@ import {
   History,
   Image,
   LayoutDashboard,
-  Menu,
+  PanelLeft,
   RefreshCw,
   Settings,
   ShieldCheck,
@@ -392,10 +392,41 @@ function Overview({
   )
 }
 
+const sidebarMinimum = 240
+const sidebarMaximum = 420
+const sidebarDefault = 264
+const sidebarWidthKey = 'visionguard.sidebar-width'
+
+function clampSidebarWidth(width: number) {
+  return Math.round(Math.min(sidebarMaximum, Math.max(sidebarMinimum, width)))
+}
+
 function Workspace() {
-  const location = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
+  const [sidebarWidth, setSidebarWidth] = useState(() => {
+    try {
+      const saved = window.localStorage.getItem(sidebarWidthKey)
+      if (saved !== null && Number.isFinite(Number(saved))) {
+        return clampSidebarWidth(Number(saved))
+      }
+    } catch {
+      // Continue with the default width when storage is unavailable.
+    }
+    return sidebarDefault
+  })
+  const sidebarDragRef = useRef<{ pointerId: number; startX: number; startWidth: number } | null>(null)
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      try {
+        window.localStorage.setItem(sidebarWidthKey, String(sidebarWidth))
+      } catch {
+        // Resizing remains usable without persistent storage.
+      }
+    }, 150)
+    return () => window.clearTimeout(timer)
+  }, [sidebarWidth])
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const sidebarRef = useRef<HTMLElement>(null)
 
@@ -478,10 +509,12 @@ function Workspace() {
   }
 
   const connected = data?.health?.status === 'ok'
-  const currentPage = navigation.find(item => item.path === location.pathname)
 
   return (
-    <div className={`app-shell${sidebarCollapsed ? ' vg-sidebar-collapsed' : ''}`}>
+    <div
+      className={`app-shell${sidebarCollapsed ? ' vg-sidebar-collapsed' : ''}`}
+      style={{ '--vg-sidebar-width': `${sidebarWidth}px` } as CSSProperties}
+    >
       <a className="vg-skip-link" href="#main-content">Skip to main content</a>
       {menuOpen && (
         <button
@@ -515,6 +548,20 @@ function Workspace() {
             <strong>VisionGuard<span> AI</span></strong>
             <p>Safety intelligence</p>
           </div>
+          <button
+            type="button"
+            className="vg-brand-sidebar-toggle"
+            aria-controls="workspace-navigation"
+            aria-expanded={!sidebarCollapsed}
+            aria-label="Collapse sidebar"
+            title="Collapse sidebar"
+            onClick={() => {
+              setSidebarCollapsed(true)
+              requestAnimationFrame(() => document.querySelector<HTMLButtonElement>('.vg-desktop-sidebar-toggle')?.focus())
+            }}
+          >
+            <PanelLeft size={21} strokeWidth={1.6} />
+          </button>
         </div>
 
         <nav className="navigation" aria-label="Main navigation">
@@ -550,6 +597,51 @@ function Workspace() {
         </div>
       </aside>
 
+      {!sidebarCollapsed && (
+        <div
+          className="vg-sidebar-resizer"
+          role="separator"
+          aria-label="Resize sidebar"
+          aria-orientation="vertical"
+          aria-controls="workspace-navigation"
+          aria-valuemin={sidebarMinimum}
+          aria-valuemax={sidebarMaximum}
+          aria-valuenow={sidebarWidth}
+          title="Drag to resize; double-click to reset"
+          tabIndex={0}
+          onPointerDown={event => {
+            if (event.button !== 0) return
+            event.preventDefault()
+            event.currentTarget.focus()
+            sidebarDragRef.current = {
+              pointerId: event.pointerId,
+              startX: event.clientX,
+              startWidth: sidebarWidth,
+            }
+            event.currentTarget.setPointerCapture(event.pointerId)
+          }}
+          onPointerMove={event => {
+            const drag = sidebarDragRef.current
+            if (!drag || drag.pointerId !== event.pointerId) return
+            setSidebarWidth(clampSidebarWidth(drag.startWidth + event.clientX - drag.startX))
+          }}
+          onPointerUp={() => { sidebarDragRef.current = null }}
+          onPointerCancel={() => { sidebarDragRef.current = null }}
+          onLostPointerCapture={() => { sidebarDragRef.current = null }}
+          onDoubleClick={() => setSidebarWidth(sidebarDefault)}
+          onKeyDown={event => {
+            if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+              event.preventDefault()
+              const step = event.key === 'ArrowLeft' ? -12 : 12
+              setSidebarWidth(previous => clampSidebarWidth(previous + step))
+            } else if (event.key === 'Home' || event.key === 'End') {
+              event.preventDefault()
+              setSidebarWidth(event.key === 'Home' ? sidebarMinimum : sidebarMaximum)
+            }
+          }}
+        />
+      )}
+
       <div className="main-area">
         <header className="topbar">
           <div className="header-title">
@@ -558,15 +650,14 @@ function Workspace() {
               className="vg-desktop-sidebar-toggle"
               aria-controls="workspace-navigation"
               aria-expanded={!sidebarCollapsed}
-              aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-              title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-              onClick={() => setSidebarCollapsed(previous => !previous)}
+              aria-label="Expand sidebar"
+              title="Expand sidebar"
+              onClick={() => {
+                setSidebarCollapsed(false)
+                requestAnimationFrame(() => document.querySelector<HTMLButtonElement>('.vg-brand-sidebar-toggle')?.focus())
+              }}
             >
-              {sidebarCollapsed ? (
-                <img src="/visionguard-logo.svg" width={28} height={28} alt="" />
-              ) : (
-                <Menu size={22} />
-              )}
+              <img src="/visionguard-logo.svg" width={28} height={28} alt="" />
             </button>
             <button
               type="button"
@@ -577,9 +668,8 @@ function Workspace() {
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen(previous => !previous)}
             >
-              {menuOpen ? <X size={22} /> : <Menu size={22} />}
+              {menuOpen ? <X size={22} /> : <PanelLeft size={22} strokeWidth={1.6} />}
             </button>
-            <span>{currentPage?.name ?? 'Overview'}</span>
           </div>
 
           <div className="header-right">

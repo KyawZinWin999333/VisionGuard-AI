@@ -148,3 +148,77 @@
     min-width: 0; margin-left: 0; padding-left: 0;
   }
 }
+
+/* Brand-row sidebar control: collapse beside the logo, reopen from topbar only. */
+.app-shell .vg-brand-sidebar-toggle { display: none; }
+@media (min-width: 1025px) {
+  .app-shell .sidebar .brand { display: flex; align-items: center; gap: 8px; }
+  .app-shell .sidebar .brand > div:nth-child(2) { min-width: 0; flex: 1; }
+  .app-shell .vg-brand-sidebar-toggle {
+    display: inline-flex; flex: 0 0 32px; width: 32px; height: 36px;
+    align-items: center; justify-content: center; margin-left: auto; padding: 0;
+    border: 1px solid #344257; border-radius: 7px;
+    background: transparent; color: #94a3b8; cursor: pointer;
+  }
+  .app-shell .vg-brand-sidebar-toggle:hover {
+    background: #163338; border-color: #2dd4bf; color: #5eead4;
+  }
+  .app-shell .vg-desktop-sidebar-toggle { display: none; }
+  .app-shell.vg-sidebar-collapsed .vg-desktop-sidebar-toggle { display: inline-flex; }
+}
+
+/* VisionGuard resizable desktop sidebar and compact panel controls. */
+.app-shell .vg-sidebar-resizer { display: none; }
+@media (min-width: 1025px) {
+  .app-shell:not(.vg-sidebar-collapsed) {
+    display: grid;
+    grid-template-columns: var(--vg-sidebar-width, 264px) minmax(0, 1fr);
+    align-items: start;
+    width: 100%;
+    min-width: 0;
+    gap: 0;
+  }
+  .app-shell:not(.vg-sidebar-collapsed) > .sidebar {
+    grid-column: 1; grid-row: 1;
+    position: sticky; inset: auto; top: 0; align-self: start;
+    width: 100%; max-width: none; min-width: 0; box-sizing: border-box;
+    height: 100vh; height: 100dvh;
+    overflow-y: auto; overflow-x: hidden;
+  }
+  .app-shell:not(.vg-sidebar-collapsed) > .main-area {
+    grid-column: 2; grid-row: 1;
+    width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box;
+    margin-left: 0; padding-left: 0;
+  }
+  .app-shell .vg-brand-sidebar-toggle {
+    flex: 0 0 32px; width: 32px; height: 34px;
+    border: 0; border-radius: 7px; background: transparent;
+    color: #cbd5e1;
+  }
+  .app-shell .vg-brand-sidebar-toggle:hover,
+  .app-shell .vg-desktop-sidebar-toggle:hover {
+    background: #223044; color: #e2e8f0;
+  }
+  .app-shell .vg-desktop-sidebar-toggle {
+    border: 0; background: transparent; width: 38px; height: 38px;
+    color: #cbd5e1;
+  }
+  .app-shell:not(.vg-sidebar-collapsed) .vg-sidebar-resizer {
+    display: block; position: fixed; z-index: 20;
+    top: 0; bottom: 0;
+    left: calc(var(--vg-sidebar-width, 264px) - 4px);
+    width: 8px; cursor: col-resize; touch-action: none; user-select: none;
+  }
+  .app-shell .vg-sidebar-resizer::after {
+    content: ''; position: absolute; inset: 0 3px;
+    background: transparent;
+  }
+  .app-shell .vg-sidebar-resizer:is(:hover, :active, :focus-visible)::after {
+    background: #2dd4bf;
+  }
+  .app-shell .topbar { min-height: 64px; }
+  .app-shell .header-title { min-height: 38px; }
+}
+@media (max-width: 1024px) {
+  .app-shell .vg-sidebar-resizer { display: none; }
+}
