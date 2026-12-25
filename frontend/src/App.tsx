@@ -395,6 +395,7 @@ function Overview({
 function Workspace() {
   const location = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const sidebarRef = useRef<HTMLElement>(null)
 
@@ -480,7 +481,7 @@ function Workspace() {
   const currentPage = navigation.find(item => item.path === location.pathname)
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell${sidebarCollapsed ? ' vg-sidebar-collapsed' : ''}`}>
       <a className="vg-skip-link" href="#main-content">Skip to main content</a>
       {menuOpen && (
         <button
@@ -552,6 +553,21 @@ function Workspace() {
       <div className="main-area">
         <header className="topbar">
           <div className="header-title">
+            <button
+              type="button"
+              className="vg-desktop-sidebar-toggle"
+              aria-controls="workspace-navigation"
+              aria-expanded={!sidebarCollapsed}
+              aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              onClick={() => setSidebarCollapsed(previous => !previous)}
+            >
+              {sidebarCollapsed ? (
+                <img src="/visionguard-logo.svg" width={28} height={28} alt="" />
+              ) : (
+                <Menu size={22} />
+              )}
+            </button>
             <button
               type="button"
               className="menu-button"
