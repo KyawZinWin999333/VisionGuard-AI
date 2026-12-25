@@ -52,3 +52,15 @@ Thumbs.db
 # Local test videos and generated previews
 /assets/video_test/
 /reports/annotation_preview_v3.jpg
+
+# Local monitoring session reports
+/reports/day5_video_*.json
+/reports/day5_webcam_*.json
+
+# SQLite sidecar files
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite3-wal
+*.sqlite3-shm
+

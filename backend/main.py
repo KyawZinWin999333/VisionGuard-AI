@@ -1,0 +1,62 @@
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from backend.config import get_settings
+
+from backend.api.v1.health import router as health_router
+from backend.api.v1.monitoring import router as monitoring_router
+from backend.api.v1.incidents import router as incidents_router
+from backend.api.v1.analytics import router as analytics_router
+from backend.api.v1.detection import router as detection_router
+
+
+def create_app() -> FastAPI:
+
+    settings = get_settings()
+
+    app = FastAPI(
+        title=settings.app_name,
+        version=settings.app_version,
+        description=(
+            "AI-powered PPE monitoring and "
+            "occupational safety decision-support API."
+        ),
+        debug=False,
+    )
+
+    app.state.settings = settings
+
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=list(settings.cors_origins),
+        allow_credentials=False,
+        allow_methods=[
+            "GET",
+            "POST",
+            "PATCH",
+            "OPTIONS",
+        ],
+        allow_headers=[
+            "Content-Type",
+            "Authorization",
+        ],
+    )
+
+    for router in (
+        health_router,
+        monitoring_router,
+        incidents_router,
+        analytics_router,
+        detection_router,
+    ):
+
+        app.include_router(
+            router,
+            prefix=settings.api_prefix,
+        )
+
+    return app
+
+
+app = create_app()
