@@ -222,3 +222,15 @@
 @media (max-width: 1024px) {
   .app-shell .vg-sidebar-resizer { display: none; }
 }
+
+/* Desktop resize divider: align the hit area to the actual grid column. */
+@media (min-width: 1025px) {
+  .app-shell:not(.vg-sidebar-collapsed) .vg-sidebar-resizer {
+    display: block; position: sticky; top: 0; bottom: auto; left: auto;
+    grid-column: 1; grid-row: 1; justify-self: end; align-self: start;
+    height: 100vh; height: 100dvh; width: 12px; margin-right: -6px;
+    z-index: 90; pointer-events: auto; cursor: col-resize;
+    touch-action: none; user-select: none;
+  }
+  .app-shell .vg-sidebar-resizer::after { inset: 0 5px; }
+}
