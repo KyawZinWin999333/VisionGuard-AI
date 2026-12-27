@@ -67,6 +67,7 @@ function classColor(name: string) {
 function DetectionOverlay({ result }: { result: DetectionResponse }) {
   const fontSize = Math.max(13, Math.round(result.width / 55))
   const labelHeight = fontSize * 1.5
+  const placedLabels: { left: number; top: number; right: number; bottom: number }[] = []
 
   return (
     <svg
@@ -94,8 +95,43 @@ function DetectionOverlay({ result }: { result: DetectionResponse }) {
           label.length * fontSize * 0.63 + 12,
         )
 
-        const labelX = Math.min(x1, result.width - labelWidth)
-        const labelY = Math.max(0, y1 - labelHeight)
+        // Prefer the original anchor. Try the other box edges when a label is occupied.
+        const startX = Math.min(x1, result.width - labelWidth)
+        const endX = Math.max(0, x2 - labelWidth)
+        const lastY = Math.max(0, result.height - labelHeight)
+        let labelX = startX
+        let labelY = Math.max(0, y1 - labelHeight)
+        let bestOverlap = Infinity
+
+        const rows = [y1 - labelHeight, y1, y2, y2 - labelHeight]
+        for (let n = 1; n <= 3; n++) {
+          const offset = n * (labelHeight + 2)
+          if (y1 + offset + labelHeight <= y2) rows.push(y1 + offset)
+          if (y2 - offset - labelHeight >= y1) rows.push(y2 - offset - labelHeight)
+        }
+        for (const row of rows) {
+          const y = Math.max(0, Math.min(lastY, row))
+          for (const x of [startX, endX]) {
+            let overlap = 0
+            for (const box of placedLabels) {
+              const dx = Math.min(x + labelWidth, box.right) - Math.max(x, box.left)
+              const dy = Math.min(y + labelHeight, box.bottom) - Math.max(y, box.top)
+              if (dx > 0 && dy > 0) overlap += dx * dy
+              if (overlap >= bestOverlap) break
+            }
+            if (overlap < bestOverlap) {
+              labelX = x
+              labelY = y
+              bestOverlap = overlap
+            }
+            if (bestOverlap === 0) break
+          }
+          if (bestOverlap === 0) break
+        }
+        placedLabels.push({
+          left: labelX, top: labelY,
+          right: labelX + labelWidth, bottom: labelY + labelHeight,
+        })
 
         return (
           <g key={index}>

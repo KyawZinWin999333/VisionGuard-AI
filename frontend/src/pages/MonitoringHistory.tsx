@@ -196,7 +196,7 @@ function SessionIncidents({ sessionId }: { sessionId: string }) {
             <thead><tr><th>Incident ID</th><th>Category</th><th>Track / generation</th><th>AI lifecycle</th><th>Human review</th><th>Closure reason</th><th>Recovered</th></tr></thead>
             <tbody>{page.items.map(item => (
               <tr key={item.incident_id}>
-                <td title={item.incident_id}>{item.incident_id.slice(0, 8)}</td>
+                <td title={item.incident_id}><span style={{ display: 'inline-block', width: '16ch', whiteSpace: 'normal', overflowWrap: 'anywhere', fontFamily: 'ui-monospace, monospace' }}>{item.incident_id}</span></td>
                 <td>{readable(item.category)}</td>
                 <td>#{item.track_id} / G{item.track_generation}</td>
                 <td><Status value={item.status} /></td>
@@ -398,7 +398,7 @@ export default function MonitoringHistory() {
                 return (
                   <tr key={session.session_id} className={selected === session.session_id ? 'history-selected' : ''}>
                     <td><div className="history-source"><Icon size={19} /><div><strong>{sourceLabel(session.source_label)}</strong><small>{readable(session.source_type)}</small></div></div></td>
-                    <td title={session.session_id}>{session.session_id.slice(0, 8)}</td>
+                    <td title={session.session_id}><span style={{ display: 'inline-block', width: '16ch', whiteSpace: 'normal', overflowWrap: 'anywhere', fontFamily: 'ui-monospace, monospace' }}>{session.session_id}</span></td>
                     <td><Status value={session.status} /></td>
                     <td>{utc(session.started_at_utc)}</td>
                     <td>{session.inference_size} px</td>

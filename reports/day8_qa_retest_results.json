@@ -1,0 +1,39 @@
+﻿{
+    "status":  "AUTOMATED_CHECKS_PASSED_BROWSER_AND_RELEASE_REVIEW_PENDING",
+    "date":  "2026-12-28T00:04:41.785756+08:00",
+    "api_operations":  19,
+    "production_page_http_checks":  [
+                                        "/",
+                                        "/analytics",
+                                        "/history",
+                                        "/image-analysis",
+                                        "/incidents",
+                                        "/model",
+                                        "/monitoring",
+                                        "/settings"
+                                    ],
+    "compiled_asset_checks":  3,
+    "routing_and_security_smoke":  "PASS",
+    "production_video_smoke":  {
+                                   "status":  "PASS",
+                                   "frames_processed":  10,
+                                   "pipeline_fps":  7.105,
+                                   "end_reason":  "user_stop",
+                                   "stream":  "PASS",
+                                   "persistence":  "PASS"
+                               },
+    "production_image_smoke":  "PASS",
+    "production_history_incident_analytics_api":  "PASS",
+    "pytest_summary":  "58 passed, 17 subtests passed in 3.47s",
+    "frontend_lint":  "PASS",
+    "frontend_build":  "PASS",
+    "protected_files_unchanged":  true,
+    "browser_qa":  "USER_CONFIRMED_PASS",
+    "release_status":  "REVIEW_REQUIRED",
+    "limitations":  [
+                        "Local single-user demo only. Public release not cleared.",
+                        "Python dependency advisories remain; no packages upgraded.",
+                        "Primary dataset CC BY 4.0 notice found; source attribution and Roboflow license remain under review.",
+                        "Fresh installation and browser interactions not certified by HTTP tests."
+                    ]
+}

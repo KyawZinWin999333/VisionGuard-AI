@@ -5,7 +5,9 @@ import asyncio
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from backend.config import get_settings
+from backend.config import get_settings, ROOT_DIR
+from backend.frontend_hosting import register_frontend
+from backend.local_security import LocalBrowserGuard
 
 from backend.api.v1.health import router as health_router
 from backend.api.v1.monitoring import router as monitoring_router
@@ -57,6 +59,12 @@ def create_app() -> FastAPI:
         ],
     )
 
+    app.add_middleware(
+        LocalBrowserGuard,
+        origins=settings.cors_origins,
+        prefix=settings.api_prefix,
+    )
+
     for router in (
         health_router,
         monitoring_router,
@@ -70,6 +78,9 @@ def create_app() -> FastAPI:
             router,
             prefix=settings.api_prefix,
         )
+
+    if settings.serve_frontend:
+        register_frontend(app, ROOT_DIR / "frontend" / "dist")
 
     return app
 

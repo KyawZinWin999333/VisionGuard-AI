@@ -660,7 +660,7 @@ export default function IncidentManagement() {
                 {page.items.map(incident => (
                   <tr key={incident.incident_id}>
                     <td title={incident.incident_id}>
-                      {incident.incident_id.slice(0, 8)}
+                      <span style={{ display: 'inline-block', width: '16ch', whiteSpace: 'normal', overflowWrap: 'anywhere', fontFamily: 'ui-monospace, monospace' }}>{incident.incident_id}</span>
                     </td>
 
                     <td>{readable(incident.category)}</td>

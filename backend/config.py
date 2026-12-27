@@ -18,6 +18,7 @@ class Settings(BaseModel):
     api_prefix: str = "/api/v1"
 
     database_url: str
+    serve_frontend: bool = False
 
     inference_size: Literal[640, 960] = 960
 
@@ -47,6 +48,7 @@ def get_settings() -> Settings:
     )
 
     return Settings(
+        serve_frontend=os.getenv("VISIONGUARD_SERVE_FRONTEND", "false"),
         database_url=os.getenv(
             "VISIONGUARD_DATABASE_URL",
             default_database_url,
