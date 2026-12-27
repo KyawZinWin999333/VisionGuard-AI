@@ -22,13 +22,13 @@ This guide documents the implemented system at the Day 8 source baseline. It des
 
 Blue cells identify API, UI or data-facing components; teal cells identify core processing or successful evidence-related outcomes; amber cells highlight uncertainty, review or operational boundaries; pale red cells highlight violation or failure handling. Diagrams summarize implementation logic, not certification decisions.
 
-Each diagram is supplied as SVG for lossless GitHub display and editable Graphviz DOT source. The diagrams deliberately omit implementation details that are explained in the accompanying text.
+Each diagram is embedded as a high-resolution PNG so the full figure fits the GitHub page. Open the full-size PNG for a closer view, or open the scalable SVG for vector zoom. Editable Graphviz DOT sources are also included. The diagrams deliberately omit implementation details that are explained in the accompanying text.
 
 ## 1. System architecture
 
-![System architecture — local browser, FastAPI, GPU services and SQLite](diagrams/01-system-architecture.svg)
+![System architecture — local browser, FastAPI, GPU services and SQLite](diagrams/01-system-architecture.png)
 
-[Editable diagram source](diagrams/01-system-architecture.dot)
+[Full-size PNG](diagrams/01-system-architecture.png) · [Scalable SVG](diagrams/01-system-architecture.svg) · [Editable diagram source](diagrams/01-system-architecture.dot)
 
 VisionGuard AI is a modular monolithic application. Its compiled React dashboard and API can be served together by one FastAPI/Uvicorn process on IPv4 loopback. The live monitoring manager owns one background worker thread. The image analysis endpoint and live worker share a process-local inference reservation and lazily loaded detector.
 
@@ -46,9 +46,9 @@ VisionGuard AI is a modular monolithic application. Its compiled React dashboard
 
 ## 2. AI inference pipeline
 
-![Live video and single-image inference paths](diagrams/02-ai-inference-pipeline.svg)
+![Live video and single-image inference paths](diagrams/02-ai-inference-pipeline.png)
 
-[Editable diagram source](diagrams/02-ai-inference-pipeline.dot)
+[Full-size PNG](diagrams/02-ai-inference-pipeline.png) · [Scalable SVG](diagrams/02-ai-inference-pipeline.svg) · [Editable diagram source](diagrams/02-ai-inference-pipeline.dot)
 
 ### Shared detector
 
@@ -76,9 +76,9 @@ The upload API accepts validated single-frame JPEG/PNG images, with an 8 MiB ima
 
 ## 3. Tracking and PPE association
 
-![ByteTrack person indices, spatial PPE scoring, eligibility checks and evidence assignment](diagrams/03-tracking-and-ppe-association.svg)
+![ByteTrack person indices, spatial PPE scoring, eligibility checks and evidence assignment](diagrams/03-tracking-and-ppe-association.png)
 
-[Editable diagram source](diagrams/03-tracking-and-ppe-association.dot)
+[Full-size PNG](diagrams/03-tracking-and-ppe-association.png) · [Scalable SVG](diagrams/03-tracking-and-ppe-association.svg) · [Editable diagram source](diagrams/03-tracking-and-ppe-association.dot)
 
 Only class 0 detections are sent to ByteTrack. A returned track stores its temporary track ID and the index of the original detection, so association can retain the mapping to the observed person.
 
@@ -112,9 +112,9 @@ No helmet detection does not itself establish a missing helmet. Track IDs identi
 
 ## 4. Temporal incident detection
 
-![Temporal evidence continuity, missing evidence, recovery and uncertainty outcomes](diagrams/04-temporal-compliance.svg)
+![Temporal evidence continuity, missing evidence, recovery and uncertainty outcomes](diagrams/04-temporal-compliance.png)
 
-[Editable diagram source](diagrams/04-temporal-compliance.dot)
+[Full-size PNG](diagrams/04-temporal-compliance.png) · [Scalable SVG](diagrams/04-temporal-compliance.svg) · [Editable diagram source](diagrams/04-temporal-compliance.dot)
 
 The temporal engine creates one state per tracked worker generation and per PPE category. State advances only using validated observation timestamps. A reused or reappearing stale track ID may receive a new generation.
 
@@ -140,9 +140,9 @@ The thresholds are design defaults, not validated regulatory or operational safe
 
 ## 5. Frontend and backend communication
 
-![Development proxy, local production, browser guard and API operation groups](diagrams/05-frontend-backend-communication.svg)
+![Development proxy, local production, browser guard and API operation groups](diagrams/05-frontend-backend-communication.png)
 
-[Editable diagram source](diagrams/05-frontend-backend-communication.dot)
+[Full-size PNG](diagrams/05-frontend-backend-communication.png) · [Scalable SVG](diagrams/05-frontend-backend-communication.svg) · [Editable diagram source](diagrams/05-frontend-backend-communication.dot)
 
 Production serves the compiled frontend at `http://127.0.0.1:8000` and uses the relative `/api/v1` API origin. Development uses the Vite server on `127.0.0.1:5173`, with its `/api` proxy targeting port 8000. Only the first mode is needed for the intended single-server demo.
 
@@ -180,9 +180,9 @@ The six API groups total 19 documented operations. Production UI routes are sepa
 
 ## 6. Database persistence
 
-![Four database tables, relationships, key fields and persistence boundaries](diagrams/06-database-persistence.svg)
+![Four database tables, relationships, key fields and persistence boundaries](diagrams/06-database-persistence.png)
 
-[Editable diagram source](diagrams/06-database-persistence.dot)
+[Full-size PNG](diagrams/06-database-persistence.png) · [Scalable SVG](diagrams/06-database-persistence.svg) · [Editable diagram source](diagrams/06-database-persistence.dot)
 
 The supported local deployment uses SQLite with SQLAlchemy ORM and Alembic migrations. The backend enables SQLite foreign-key constraints. Database request handlers obtain isolated SQLAlchemy sessions, while the monitoring worker opens transactions through the session factory.
 
@@ -210,9 +210,9 @@ The statistics row contains aggregate frames, worker-frame observations, track I
 
 ## 7. Monitoring session lifecycle
 
-![Live monitoring start, processing, stop, failure, and release](diagrams/07-monitoring-session-lifecycle.svg)
+![Live monitoring start, processing, stop, failure, and release](diagrams/07-monitoring-session-lifecycle.png)
 
-[Editable diagram source](diagrams/07-monitoring-session-lifecycle.dot)
+[Full-size PNG](diagrams/07-monitoring-session-lifecycle.png) · [Scalable SVG](diagrams/07-monitoring-session-lifecycle.svg) · [Editable diagram source](diagrams/07-monitoring-session-lifecycle.dot)
 
 There are distinct runtime and persisted state models:
 
@@ -231,9 +231,9 @@ A response to a start/stop request or a browser navigation event is not proof th
 
 ## 8. Human incident review
 
-![Human review choices and independently preserved automated incident lifecycle](diagrams/08-human-incident-review.svg)
+![Human review choices and independently preserved automated incident lifecycle](diagrams/08-human-incident-review.png)
 
-[Editable diagram source](diagrams/08-human-incident-review.dot)
+[Full-size PNG](diagrams/08-human-incident-review.png) · [Scalable SVG](diagrams/08-human-incident-review.svg) · [Editable diagram source](diagrams/08-human-incident-review.dot)
 
 When the incident repository inserts a record, its review status starts as `pending`. The Incident Management page retrieves incident details and any evidence metadata, then lets a human operator select the review status and submit optional notes.
 
@@ -257,12 +257,14 @@ Day 8 findings concerning Python dependency advisories, licensing obligations an
 
 ### Diagram maintenance
 
-The SVGs are rendered from corresponding DOT sources. When a component or contract changes, update the related DOT file, regenerate its SVG, and review the accompanying explanation and source references. Graphviz is only a documentation tool here, not an added VisionGuard runtime dependency.
+The PNG and SVG diagrams are rendered from the corresponding DOT sources. When a component or contract changes, update the related DOT file, regenerate both formats, and review the full figure and source references. Use 72 DPI for SVG export to keep the internal drawing scale and viewBox aligned; use higher DPI for the raster PNG. Graphviz is only a documentation tool here, not an added VisionGuard runtime dependency.
 
 Example (optional, for a machine with Graphviz installed):
 
 ```powershell
-dot -Tsvg ".\docs\diagrams\01-system-architecture.dot" -o ".\docs\diagrams\01-system-architecture.svg"
+dot -Tsvg -Gdpi=72 ".\docs\diagrams\01-system-architecture.dot" -o ".\docs\diagrams\01-system-architecture.svg"
+
+dot -Tpng -Gdpi=216 ".\docs\diagrams\01-system-architecture.dot" -o ".\docs\diagrams\01-system-architecture.png"
 ```
 
 The portfolio diagram package was rendered and visually checked against the inspected Day 8 source snapshot. No application runtime test or model evaluation was rerun for this documentation-only milestone.
