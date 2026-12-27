@@ -1,0 +1,32 @@
+digraph "07-monitoring-session-lifecycle" {
+
+graph [bgcolor="#FFFFFF", pad="0.24", nodesep="0.33", ranksep="0.48", fontname="Arial", fontsize=18, fontcolor="#153349", labelloc=t, labeljust=l, splines=polyline, outputorder=edgesfirst]
+node [shape=box, style="rounded,filled", fillcolor="#F1F5F8", color="#A2B4BF", penwidth=1.15, fontname="Arial", fontsize=14, fontcolor="#20394C", margin="0.14,0.11"]
+edge [color="#6B8492", penwidth=1.3, arrowsize=0.72, fontname="Arial", fontsize=11, fontcolor="#20394C"]
+
+label=<<FONT POINT-SIZE="22"><B>Monitoring session lifecycle</B></FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="12" COLOR="#516875">Runtime states and persisted session outcome are related, but not identical.</FONT><BR ALIGN="LEFT"/>>;
+
+rankdir=TB;
+idle [fillcolor="#E7F1FA", label=<<B>Idle / previous terminal state</B><BR/><FONT POINT-SIZE="11">Validate source and reserve slot before starting</FONT>>, shape=box];
+start [fillcolor="#E2F5F0", label=<<B>Starting</B><BR/><FONT POINT-SIZE="11">Spawn thread · open source · load model</FONT>>, shape=box];
+run [fillcolor="#E2F5F0", label=<<B>Running</B><BR/><FONT POINT-SIZE="11">DB created then running · process frames<BR ALIGN="CENTER"/>Checkpoint events · publish state / JPEG</FONT>>, shape=box];
+stop [fillcolor="#FFF2D8", label=<<B>Stopping</B><BR/><FONT POINT-SIZE="11">User stop or backend shutdown<BR ALIGN="CENTER"/>Set stop event</FONT>>, shape=box];
+natural [fillcolor="#F1F5F8", label=<<B>Natural termination / error</B><BR/><FONT POINT-SIZE="11">Frame or duration limit, video end<BR ALIGN="CENTER"/>Capture / processing / init failure</FONT>>, shape=box];
+cleanup [fillcolor="#E7F1FA", label=<<B>Finalize</B><BR/><FONT POINT-SIZE="11">Release capture · end temporal engine<BR ALIGN="CENTER"/>If DB started: atomic final persistence</FONT>>, shape=box];
+end [fillcolor="#E2F5F0", label=<<B>Determine terminal outcome</B><BR/><FONT POINT-SIZE="11">Completed · failed · interrupted</FONT>>, shape=box];
+fail [fillcolor="#FCE9E7", label=<<B>Finalization failure</B><BR/><FONT POINT-SIZE="11">Runtime failed; persistence failed_or_unconfirmed<BR ALIGN="CENTER"/>if DB had started</FONT>>, shape=box];
+release [fillcolor="#E7F1FA", label=<<B>Release slot and publish terminal state</B><BR/><FONT POINT-SIZE="11">Always release in final cleanup; new start<BR ALIGN="CENTER"/>requires no active worker</FONT>>, shape=box];
+idle -> start [label="POST /live/start"];
+start -> run [label="initialized"];
+start -> stop [label="stop / shutdown"];
+start -> natural [label="init failure"];
+run -> stop [label="POST stop / shutdown"];
+run -> natural [label="limit / end / error"];
+{rank=same; stop; natural;}
+stop -> cleanup; natural -> cleanup;
+cleanup -> end [label="normal cleanup"];
+cleanup -> fail [label="exception"];
+{rank=same; end; fail;}
+end -> release; fail -> release;
+
+}

@@ -1,0 +1,29 @@
+digraph "04-temporal-compliance" {
+
+graph [bgcolor="#FFFFFF", pad="0.24", nodesep="0.33", ranksep="0.48", fontname="Arial", fontsize=18, fontcolor="#153349", labelloc=t, labeljust=l, splines=polyline, outputorder=edgesfirst]
+node [shape=box, style="rounded,filled", fillcolor="#F1F5F8", color="#A2B4BF", penwidth=1.15, fontname="Arial", fontsize=14, fontcolor="#20394C", margin="0.14,0.11"]
+edge [color="#6B8492", penwidth=1.3, arrowsize=0.72, fontname="Arial", fontsize=11, fontcolor="#20394C"]
+
+label=<<FONT POINT-SIZE="22"><B>Temporal incident detection</B></FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="12" COLOR="#516875">Category-specific evaluation for each worker tracking generation.</FONT><BR ALIGN="LEFT"/>>;
+
+rankdir=TB;
+frame [fillcolor="#E7F1FA", label=<<B>Timestamped worker observations</B><BR/><FONT POINT-SIZE="11">Webcam monotonic time / file media time</FONT>>, shape=box];
+continuity [fillcolor="#F1F5F8", label=<<B>Continuity and stale-track checks</B><BR/><FONT POINT-SIZE="11">Retire at ≥ 5 s; reset if worker unobserved or gap &gt; 0.5 s</FONT>>, shape=box];
+classify [fillcolor="#E2F5F0", label=<<B>Evaluate evidence</B><BR/><FONT POINT-SIZE="11">Helmet and vest independently</FONT>>, shape=box];
+missing [fillcolor="#FFF2D8", label=<<B>Missing evidence</B><BR/><FONT POINT-SIZE="11">Start or extend negative streak</FONT>>, shape=box];
+present [fillcolor="#E2F5F0", label=<<B>Present evidence</B><BR/><FONT POINT-SIZE="11">Start or extend positive streak</FONT>>, shape=box];
+uncertain [fillcolor="#FFF2D8", label=<<B>Unknown / conflicting</B><BR/><FONT POINT-SIZE="11">Reset streak</FONT>>, shape=box];
+mout [fillcolor="#FCE9E7", label=<<B>Missing-evidence outcome</B><BR/><FONT POINT-SIZE="11">Active: retain violation<BR ALIGN="CENTER"/>No active + ≥ 2 s: open incident<BR ALIGN="CENTER"/>Otherwise: pending violation</FONT>>, shape=box];
+pout [fillcolor="#E2F5F0", label=<<B>Present-evidence outcome</B><BR/><FONT POINT-SIZE="11">&lt; 1 s: pending recovery / compliance<BR ALIGN="CENTER"/>≥ 1 s: close active as recovered, or compliant</FONT>>, shape=box];
+uout [fillcolor="#FFF2D8", label=<<B>Uncertainty outcome</B><BR/><FONT POINT-SIZE="11">Keep active incident if one exists<BR ALIGN="CENTER"/>Otherwise unknown; never confirm recovery</FONT>>, shape=box];
+retire [fillcolor="#F1F5F8", label=<<B>Stale track / session end</B><BR/><FONT POINT-SIZE="11">Close active as track_lost / session_ended<BR ALIGN="CENTER"/>Not recovered</FONT>>, shape=box];
+output [fillcolor="#E7F1FA", label=<<B>Emit category state and incident events</B><BR/><FONT POINT-SIZE="11">Cooldown 10 s sets notification_suppressed only; records persist</FONT>>, shape=box];
+frame -> continuity -> classify;
+continuity -> retire [label="stale track",style=dashed];
+classify -> missing; classify -> present; classify -> uncertain;
+{rank=same; missing; present; uncertain;}
+missing -> mout; present -> pout; uncertain -> uout;
+{rank=same; mout; pout; uout;}
+mout -> output; pout -> output; uout -> output; retire -> output [style=dashed];
+
+}

@@ -1,0 +1,25 @@
+digraph "05-frontend-backend-communication" {
+
+graph [bgcolor="#FFFFFF", pad="0.24", nodesep="0.33", ranksep="0.48", fontname="Arial", fontsize=18, fontcolor="#153349", labelloc=t, labeljust=l, splines=polyline, outputorder=edgesfirst]
+node [shape=box, style="rounded,filled", fillcolor="#F1F5F8", color="#A2B4BF", penwidth=1.15, fontname="Arial", fontsize=14, fontcolor="#20394C", margin="0.14,0.11"]
+edge [color="#6B8492", penwidth=1.3, arrowsize=0.72, fontname="Arial", fontsize=11, fontcolor="#20394C"]
+
+label=<<FONT POINT-SIZE="22"><B>Frontend and backend communication</B></FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="12" COLOR="#516875">Production is same-origin; development uses the Vite /api proxy.</FONT><BR ALIGN="LEFT"/>>;
+
+rankdir=TB;
+react [fillcolor="#E7F1FA", label=<<B>React + TypeScript in browser</B><BR/><FONT POINT-SIZE="11">Axios JSON request/response · img MJPEG / JPEG</FONT>>, shape=box];
+dev [fillcolor="#F1F5F8", label=<<B>Development mode</B><BR/><FONT POINT-SIZE="11">Vite on 127.0.0.1:5173<BR ALIGN="CENTER"/>Proxy /api to port 8000</FONT>>, shape=box];
+prod [fillcolor="#E7F1FA", label=<<B>Production mode</B><BR/><FONT POINT-SIZE="11">Compiled frontend at 127.0.0.1:8000<BR ALIGN="CENTER"/>Same-origin /api/v1</FONT>>, shape=box];
+guard [fillcolor="#FFF2D8", label=<<B>Local browser request guard</B><BR/><FONT POINT-SIZE="11">Loopback host and local-origin checks<BR ALIGN="CENTER"/>Not authentication</FONT>>, shape=box];
+api [fillcolor="#E2F5F0", label=<<B>FastAPI /api/v1</B><BR/><FONT POINT-SIZE="11">19 documented operations</FONT>>, shape=box];
+monitor [fillcolor="#E7F1FA", label=<<B>Monitoring and detection</B><BR/><FONT POINT-SIZE="11">Live monitoring · 6 operations<BR ALIGN="CENTER"/>Image detection · 1 operation<BR ALIGN="CENTER"/>Control, MJPEG, snapshot, image results</FONT>>, shape=box];
+records [fillcolor="#E2F5F0", label=<<B>Records and review</B><BR/><FONT POINT-SIZE="11">Sessions · 4 operations<BR ALIGN="CENTER"/>Incidents · 3 operations<BR ALIGN="CENTER"/>List, detail, lifecycle, PATCH review</FONT>>, shape=box];
+analytics [fillcolor="#E7F1FA", label=<<B>System and analytics</B><BR/><FONT POINT-SIZE="11">System · 2 operations<BR ALIGN="CENTER"/>Analytics · 3 operations<BR ALIGN="CENTER"/>Health, model metadata, summary, trends</FONT>>, shape=box];
+react -> dev [label="development"];
+react -> prod [label="production"];
+{rank=same; dev; prod;}
+dev -> guard; prod -> guard; guard -> api;
+api -> monitor [dir=both]; api -> records [dir=both]; api -> analytics [dir=both];
+{rank=same; monitor; records; analytics;}
+
+}

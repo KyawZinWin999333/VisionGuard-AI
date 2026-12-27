@@ -47,13 +47,15 @@ VisionGuard AI combines object detection, temporary worker tracking, spatial ass
 | Worker tracking | ByteTrack assigns temporary tracking IDs to person detections within a session. |
 | PPE evidence association | Geometry-based head/torso association, rejection of ambiguous matches, and separate positive, negative, unknown and conflicting evidence. |
 | Temporal compliance | Missing-evidence confirmation, recovery confirmation, continuity checks, cooldown and stale-track handling. |
-| Incident management | Persisted potential incidents, lifecycle status, supporting evidence and independent human review. |
+| Incident management | Persisted potential incidents, lifecycle status, available evidence metadata and independent human review. |
 | Image analysis | Validated JPEG/PNG upload, GPU detection and detection timings; a single image does not create a temporal incident. |
 | Safety analytics and history | Database-backed aggregate counts, trends, incident categories and monitoring session details. |
 | Responsive dashboard | Eight pages, desktop/tablet/mobile layouts and an adjustable navigation sidebar. |
 | Local deployment | One FastAPI server hosts the compiled dashboard and versioned APIs on IPv4 loopback. |
 
 ## System architecture
+
+**[Explore the complete architecture guide — eight source-backed engineering diagrams](docs/ARCHITECTURE.md).**
 
 ```mermaid
 flowchart TB
@@ -339,6 +341,8 @@ VisionGuard-AI/
 Local `models/`, `data/`, authorized test media, the virtual environment and build outputs are intentionally not part of this distribution.
 
 ## Documentation
+
+- [System architecture and engineering diagrams](docs/ARCHITECTURE.md)
 
 - [Windows local deployment](docs/DEPLOYMENT.md)
 - [Security and privacy](docs/SECURITY.md)

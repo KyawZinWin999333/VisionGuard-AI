@@ -1,0 +1,34 @@
+digraph "02-ai-inference-pipeline" {
+
+graph [bgcolor="#FFFFFF", pad="0.24", nodesep="0.33", ranksep="0.48", fontname="Arial", fontsize=18, fontcolor="#153349", labelloc=t, labeljust=l, splines=polyline, outputorder=edgesfirst]
+node [shape=box, style="rounded,filled", fillcolor="#F1F5F8", color="#A2B4BF", penwidth=1.15, fontname="Arial", fontsize=14, fontcolor="#20394C", margin="0.14,0.11"]
+edge [color="#6B8492", penwidth=1.3, arrowsize=0.72, fontname="Arial", fontsize=11, fontcolor="#20394C"]
+
+label=<<FONT POINT-SIZE="22"><B>AI inference pipeline</B></FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="12" COLOR="#516875">Two execution paths share the same lazily loaded detector and inference slot.</FONT><BR ALIGN="LEFT"/>>;
+
+rankdir=TB;
+subgraph cluster_live {
+label="LIVE VIDEO / WEBCAM"; labeljust=l; color="#C6D6DA"; style="rounded"; bgcolor="#F7FBFA"; fontname="Arial"; fontsize=13; fontcolor="#116C65";
+source [fillcolor="#F1F5F8", label=<<B>OpenCV capture</B><BR/><FONT POINT-SIZE="11">BGR uint8 frames + timestamps</FONT>>, shape=box];
+det [fillcolor="#E2F5F0", label=<<B>YOLO11n V2-A on CUDA</B><BR/><FONT POINT-SIZE="11">640 / 960 px · 5 model classes<BR ALIGN="CENTER"/>Live detection confidence 0.10</FONT>>, shape=box];
+track [fillcolor="#F1F5F8", label=<<B>ByteTrack</B><BR/><FONT POINT-SIZE="11">Class 0 only · temporary IDs</FONT>>, shape=box];
+associate [fillcolor="#F1F5F8", label=<<B>PPE association</B><BR/><FONT POINT-SIZE="11">Spatial evidence per tracked worker</FONT>>, shape=box];
+engine [fillcolor="#E2F5F0", label=<<B>Temporal compliance</B><BR/><FONT POINT-SIZE="11">Independent helmet / vest states</FONT>>, shape=box];
+stat [fillcolor="#E2F5F0", label=<<B>Statistics + incident events</B><BR/><FONT POINT-SIZE="11">Persistence on changes / checkpoints</FONT>>, shape=box];
+display [fillcolor="#E7F1FA", label=<<B>Annotation + JPEG encoding</B><BR/><FONT POINT-SIZE="11">Latest frame + live state</FONT>>, shape=box];
+source -> det -> track -> associate -> engine;
+engine -> stat;
+engine -> display;
+{rank=same; stat; display;}
+}
+subgraph cluster_image {
+label="STILL IMAGE"; labeljust=l; color="#C6D6DA"; style="rounded"; bgcolor="#F7F9FC"; fontname="Arial"; fontsize=13; fontcolor="#153349";
+upload [fillcolor="#F1F5F8", label=<<B>JPEG / PNG upload</B><BR/><FONT POINT-SIZE="11">Validate size, type, decode</FONT>>, shape=box];
+single [fillcolor="#E2F5F0", label=<<B>Same GPU detector</B><BR/><FONT POINT-SIZE="11">640 / 960 px · configurable confidence</FONT>>, shape=box];
+json [fillcolor="#E7F1FA", label=<<B>Detection API response</B><BR/><FONT POINT-SIZE="11">Boxes, labels, confidence, timings</FONT>>, shape=box];
+browser [fillcolor="#FFF2D8", label=<<B>Browser image overlay</B><BR/><FONT POINT-SIZE="11">No tracking or temporal incident</FONT>>, shape=box];
+upload -> single -> json -> browser;
+}
+det -> single [dir=none,style=dotted,color="#116C65",label="shared model + slot",constraint=false];
+
+}

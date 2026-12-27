@@ -1,0 +1,31 @@
+digraph "03-tracking-and-ppe-association" {
+
+graph [bgcolor="#FFFFFF", pad="0.24", nodesep="0.33", ranksep="0.48", fontname="Arial", fontsize=18, fontcolor="#153349", labelloc=t, labeljust=l, splines=polyline, outputorder=edgesfirst]
+node [shape=box, style="rounded,filled", fillcolor="#F1F5F8", color="#A2B4BF", penwidth=1.15, fontname="Arial", fontsize=14, fontcolor="#20394C", margin="0.14,0.11"]
+edge [color="#6B8492", penwidth=1.3, arrowsize=0.72, fontname="Arial", fontsize=11, fontcolor="#20394C"]
+
+label=<<FONT POINT-SIZE="22"><B>Worker tracking and PPE association</B></FONT><BR ALIGN="LEFT"/><FONT POINT-SIZE="12" COLOR="#516875">Only sufficiently supported, unambiguous spatial evidence is assigned to a track.</FONT><BR ALIGN="LEFT"/>>;
+
+rankdir=TB;
+detections [fillcolor="#E2F5F0", label=<<B>YOLO detections</B><BR/><FONT POINT-SIZE="11">Boxes + class IDs + confidence</FONT>>, shape=box];
+person [fillcolor="#E7F1FA", label=<<B>Person detections</B><BR/><FONT POINT-SIZE="11">Class 0 → ByteTrack<BR ALIGN="CENTER"/>Map original detection index to track ID</FONT>>, shape=box];
+ppe [fillcolor="#F1F5F8", label=<<B>PPE evidence candidates</B><BR/><FONT POINT-SIZE="11">Classes 1–4 · confidence ≥ 0.25</FONT>>, shape=box];
+candidates [fillcolor="#F1F5F8", label=<<B>Person candidate pool</B><BR/><FONT POINT-SIZE="11">Qualified persons including untracked competitors<BR ALIGN="CENTER"/>Retain tracked persons for matching</FONT>>, shape=box];
+geometry [fillcolor="#F1F5F8", label=<<B>Geometric compatibility</B><BR/><FONT POINT-SIZE="11">Center inside person · ≥ 60% containment<BR ALIGN="CENTER"/>Helmet center 0–45%; vest 20–85% of person height</FONT>>, shape=box];
+score [fillcolor="#E2F5F0", label=<<B>Rank valid person candidates</B><BR/><FONT POINT-SIZE="11">Score = 0.8 × containment + 0.2 × horizontal alignment</FONT>>, shape=box];
+check [fillcolor="#E7F1FA", label=<<B>Is the best match eligible?</B><BR/><FONT POINT-SIZE="11">Valid candidate; no tie within 0.10; tracked person<BR ALIGN="CENTER"/>Person confidence ≥ 0.25</FONT>>, shape=box];
+reject [fillcolor="#FFF2D8", label=<<B>Leave PPE unassigned</B><BR/><FONT POINT-SIZE="11">No match, ambiguous, untracked<BR ALIGN="CENTER"/>or weak person evidence</FONT>>, shape=box];
+assign [fillcolor="#E2F5F0", label=<<B>Attach PPE evidence to track</B><BR/><FONT POINT-SIZE="11">Positive / negative evidence by category</FONT>>, shape=box];
+observations [fillcolor="#E2F5F0", label=<<B>Per-worker PPE observation</B><BR/><FONT POINT-SIZE="11">Present | missing | unknown | conflicting</FONT>>, shape=box];
+{rank=same; person; ppe;}
+{rank=same; reject; assign;}
+detections -> person;
+detections -> ppe;
+person -> candidates;
+ppe -> geometry;
+candidates -> geometry -> score -> check;
+check -> reject [label="no"];
+check -> assign [label="yes"];
+assign -> observations; reject -> observations [label="no evidence added",style=dashed];
+
+}
