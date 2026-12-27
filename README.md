@@ -189,7 +189,15 @@ The React dashboard contains eight application pages.
 
 ### Application screenshots
 
-The eight dashboard screenshots will be added after capture of the running application using authorized demonstration data. No mock interface or private monitoring footage is presented as a verified application screenshot.
+Captured from the running local production application using demonstration media and persisted demonstration records.
+
+![VisionGuard AI Safety Overview](docs/screenshots/01-safety-overview.png)
+
+![VisionGuard AI Live Monitoring](docs/screenshots/02-live-monitoring.png)
+
+**[View all eight dashboard screenshots](docs/SCREENSHOTS.md)** - includes AI image analysis, incident management, monitoring history, safety analytics, model performance, and system settings.
+
+The screenshots illustrate a local decision-support prototype; potential incidents require human review. Repeated worker-frame observations are not counts of unique individuals.
 
 <!-- PORTFOLIO_SCREENSHOTS: replace this section with verified screenshots during Day 9 Phase 4. -->
 
