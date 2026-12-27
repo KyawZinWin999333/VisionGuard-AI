@@ -1,0 +1,318 @@
+{
+  "date": "2026-12-27",
+  "source_revision": "13fa69baac3b4637f0121b999617293a3e1c9a27",
+  "automated_tests": {
+    "pytest_passed": 52,
+    "subtests_passed": 17,
+    "junit": {
+      "tests": 69,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "original_database_sha256": "A096EC95203137009416308E4A782053F43BC6D97D821CAA3980ADBF0804BA9B",
+  "selected_model_sha256": "E539A255C6B900F397CA6D2322A05D31129758FD64D7D7F98ABEB9635898379D",
+  "cases": [
+    {
+      "id": "QA-001",
+      "area": "Backend regression",
+      "expected": "All automated tests pass",
+      "actual": "52 tests and 17 subtests passed",
+      "status": "PASS",
+      "evidence": "day7_backend_junit.xml",
+      "defect": null,
+      "retest": null
+    },
+    {
+      "id": "QA-002",
+      "area": "AI components",
+      "expected": "Detection, tracking and PPE association work",
+      "actual": "All three standalone component tests passed",
+      "status": "PASS",
+      "evidence": "day7_ai_component_tests.txt",
+      "defect": null,
+      "retest": null
+    },
+    {
+      "id": "QA-003",
+      "area": "Frontend build",
+      "expected": "Lint, TypeScript and build succeed",
+      "actual": "All three exit codes were zero",
+      "status": "PASS",
+      "evidence": "day7_frontend_build.txt; day7_frontend_lint.txt; recorded TypeScript exit code",
+      "defect": null,
+      "retest": null
+    },
+    {
+      "id": "QA-004",
+      "area": "API compatibility",
+      "expected": "Day 6 API operations remain unchanged",
+      "actual": "19 operations unchanged; nine read-only checks returned HTTP 200",
+      "status": "PASS",
+      "evidence": "Day 7 recorded terminal/browser observations",
+      "defect": null,
+      "retest": null
+    },
+    {
+      "id": "QA-005",
+      "area": "Dashboard navigation",
+      "expected": "All dashboard pages load and operate",
+      "actual": "Eight pages passed manual browser tests",
+      "status": "PASS",
+      "evidence": "Day 7 recorded terminal/browser observations",
+      "defect": null,
+      "retest": null
+    },
+    {
+      "id": "QA-006",
+      "area": "Responsive interface",
+      "expected": "Desktop, tablet and mobile layouts work",
+      "actual": "24 page/viewport checks passed",
+      "status": "PASS",
+      "evidence": "Day 7 recorded terminal/browser observations",
+      "defect": null,
+      "retest": null
+    },
+    {
+      "id": "QA-007",
+      "area": "Accessibility and navigation",
+      "expected": "Keyboard focus, controls and mobile navigation work",
+      "actual": "Manual interaction checks passed; not a formal accessibility audit",
+      "status": "PASS",
+      "evidence": "Day 7 recorded terminal/browser observations",
+      "defect": null,
+      "retest": null
+    },
+    {
+      "id": "QA-008",
+      "area": "Analytics and filters",
+      "expected": "Displayed counts match backend records",
+      "actual": "Overview, charts, category filters and pagination passed",
+      "status": "PASS",
+      "evidence": "Day 7 recorded terminal/browser observations",
+      "defect": null,
+      "retest": null
+    },
+    {
+      "id": "QA-009",
+      "area": "Image analysis",
+      "expected": "JPEG, PNG, blank images and repeat analysis work",
+      "actual": "All tested image workflows passed",
+      "status": "PASS",
+      "evidence": "Day 7 recorded terminal/browser observations",
+      "defect": null,
+      "retest": null
+    },
+    {
+      "id": "QA-010",
+      "area": "Upload validation",
+      "expected": "Invalid files are rejected",
+      "actual": "Unsupported type 415, corrupt image 422, oversized image 413",
+      "status": "PASS",
+      "evidence": "Day 7 recorded terminal/browser observations",
+      "defect": null,
+      "retest": null
+    },
+    {
+      "id": "QA-011",
+      "area": "Image recovery",
+      "expected": "Backend interruption and invalid input are recoverable",
+      "actual": "Valid analysis succeeded again after recovery",
+      "status": "PASS",
+      "evidence": "Day 7 recorded terminal/browser observations",
+      "defect": null,
+      "retest": null
+    },
+    {
+      "id": "QA-012",
+      "area": "Webcam monitoring",
+      "expected": "Start, process frames, stop and persist",
+      "actual": "Real webcam sessions completed and persisted",
+      "status": "PASS",
+      "evidence": "Day 7 recorded terminal/browser observations",
+      "defect": null,
+      "retest": null
+    },
+    {
+      "id": "QA-013",
+      "area": "Video monitoring",
+      "expected": "Video processing completes and persists",
+      "actual": "Direct API and frontend sessions each processed 577 frames",
+      "status": "PASS",
+      "evidence": "Day 7 recorded terminal/browser observations",
+      "defect": null,
+      "retest": null
+    },
+    {
+      "id": "QA-014",
+      "area": "Concurrent start protection",
+      "expected": "Only one simultaneous request is accepted",
+      "actual": "HTTP 202 and HTTP 409; accepted session finalized",
+      "status": "PASS",
+      "evidence": "day7_concurrency_test.txt",
+      "defect": null,
+      "retest": null
+    },
+    {
+      "id": "QA-015",
+      "area": "Monitoring request validation",
+      "expected": "Invalid camera indexes, resolutions and video paths are rejected",
+      "actual": "HTTP 422 for tested invalid inputs",
+      "status": "PASS",
+      "evidence": "Day 7 recorded terminal/browser observations",
+      "defect": null,
+      "retest": null
+    },
+    {
+      "id": "QA-016",
+      "area": "Camera failure recovery",
+      "expected": "Unavailable source releases monitoring slot",
+      "actual": "Camera 3 failed gracefully; camera 0 subsequently worked",
+      "status": "PASS",
+      "evidence": "Day 7 recorded terminal/browser observations",
+      "defect": null,
+      "retest": null
+    },
+    {
+      "id": "QA-017",
+      "area": "Database reconciliation",
+      "expected": "Session, incident and observation totals match",
+      "actual": "All four reconciliation checks passed",
+      "status": "PASS",
+      "evidence": "Day 7 recorded terminal/browser observations",
+      "defect": null,
+      "retest": null
+    },
+    {
+      "id": "QA-018",
+      "area": "Incident lifecycle",
+      "expected": "Recovered, track-lost and session-ended states persist",
+      "actual": "Three synthetic lifecycle fixtures passed in a separate QA database",
+      "status": "PASS",
+      "evidence": "Day 7 recorded terminal/browser observations",
+      "defect": null,
+      "retest": null
+    },
+    {
+      "id": "QA-019",
+      "area": "Human review persistence",
+      "expected": "Review state and notes survive restart",
+      "actual": "One confirmed, one dismissed and one pending synthetic incident persisted",
+      "status": "PASS",
+      "evidence": "Day 7 recorded terminal/browser observations",
+      "defect": null,
+      "retest": null
+    },
+    {
+      "id": "QA-020",
+      "area": "Extended video stability",
+      "expected": "Sustain monitoring for 600 seconds",
+      "actual": "600.004 seconds, 16456 frames, 27.427 FPS",
+      "status": "PASS",
+      "evidence": "day7_extended_video_result.json",
+      "defect": null,
+      "retest": null
+    },
+    {
+      "id": "QA-021",
+      "area": "Extended webcam stability",
+      "expected": "Complete planned 900-second webcam session",
+      "actual": "120.006-second duration test passed; 326.54-second session ended by server shutdown",
+      "status": "PARTIAL",
+      "evidence": "Day 7 recorded terminal/browser observations",
+      "defect": "VG-QA-004",
+      "retest": "Repeat full 900-second test under controlled conditions"
+    },
+    {
+      "id": "QA-022",
+      "area": "Repeated monitoring",
+      "expected": "Ten consecutive webcam/video start-stop cycles pass",
+      "actual": "10/10 passed; 162 frames; all completed and persisted",
+      "status": "PASS",
+      "evidence": "day7_reliability_cycles.csv",
+      "defect": null,
+      "retest": null
+    },
+    {
+      "id": "QA-023",
+      "area": "Graceful server shutdown",
+      "expected": "Interrupted session persists with no active incidents",
+      "actual": "6245 frames, 326.54 seconds, interrupted/server_shutdown, zero remaining active incidents",
+      "status": "PASS",
+      "evidence": "Day 7 recorded terminal/browser observations",
+      "defect": null,
+      "retest": null
+    },
+    {
+      "id": "QA-024",
+      "area": "CORS validation",
+      "expected": "Trusted origin accepted and untrusted origin rejected",
+      "actual": "HTTP 200 trusted, HTTP 400 untrusted; backend health OK",
+      "status": "PASS",
+      "evidence": "Day 7 recorded terminal/browser observations",
+      "defect": null,
+      "retest": null
+    },
+    {
+      "id": "QA-025",
+      "area": "Original database integrity",
+      "expected": "Original database checksum remains unchanged",
+      "actual": "SHA-256 comparison passed",
+      "status": "PASS",
+      "evidence": "Day 7 recorded terminal/browser observations",
+      "defect": null,
+      "retest": null
+    },
+    {
+      "id": "QA-026",
+      "area": "Selected model integrity",
+      "expected": "Model checksum remains unchanged",
+      "actual": "SHA-256 comparison passed",
+      "status": "PASS",
+      "evidence": "Day 7 recorded terminal/browser observations",
+      "defect": null,
+      "retest": null
+    },
+    {
+      "id": "QA-027",
+      "area": "Incident identifier display",
+      "expected": "Visible identifiers distinguish records",
+      "actual": "Four full IDs were unique; shortened prefixes can collide",
+      "status": "OPEN",
+      "evidence": "Day 7 recorded terminal/browser observations",
+      "defect": "VG-QA-001",
+      "retest": "Verify distinguishable rendered IDs"
+    },
+    {
+      "id": "QA-028",
+      "area": "Crowded image readability",
+      "expected": "Detection labels remain readable",
+      "actual": "Some labels overlap",
+      "status": "OPEN",
+      "evidence": "Day 7 recorded terminal/browser observations",
+      "defect": "VG-QA-002",
+      "retest": "Verify dense detections after layout improvement"
+    },
+    {
+      "id": "QA-029",
+      "area": "Image result freshness",
+      "expected": "Failed analysis clearly separates old and new results",
+      "actual": "Previous annotations may remain visible after a failed request",
+      "status": "OPEN",
+      "evidence": "Day 7 recorded terminal/browser observations",
+      "defect": "VG-QA-003",
+      "retest": "Verify stale result indication or clearing"
+    },
+    {
+      "id": "QA-030",
+      "area": "Unexpected monitoring termination",
+      "expected": "Monitoring stops only for intended termination conditions",
+      "actual": "A stop POST was observed; its initiator was not established",
+      "status": "OPEN",
+      "evidence": "Day 7 recorded terminal/browser observations",
+      "defect": "VG-QA-004",
+      "retest": "Controlled frontend test with network request initiator tracing"
+    }
+  ]
+}

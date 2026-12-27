@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-27",
+  "model": "ppe_v2a_960_best.pt",
+  "inference_size": 960,
+  "extended_video": {
+    "fixture": "Repeated worker_video.mp4 (32 repetitions)",
+    "fixture_frames": 18464,
+    "fixture_duration_seconds": 770.1,
+    "frames_processed": 16456,
+    "processing_seconds": 600.004,
+    "pipeline_fps": 27.427,
+    "worker_frame_observations": 26825,
+    "status": "completed",
+    "end_reason": "duration_limit",
+    "active_resource_sample_count": 52,
+    "device_wide_resources": {
+      "CPU_Percent": {
+        "average": 20.5,
+        "minimum": 0.0,
+        "maximum": 63.0
+      },
+      "RAM_Used_MiB": {
+        "average": 11178.32,
+        "minimum": 10169.83,
+        "maximum": 11893.61
+      },
+      "GPU_Percent": {
+        "average": 14.46,
+        "minimum": 0.0,
+        "maximum": 22.0
+      },
+      "VRAM_Used_MiB": {
+        "average": 1869.85,
+        "minimum": 1749.0,
+        "maximum": 2027.0
+      },
+      "GPU_Temperature_C": {
+        "average": 59.31,
+        "minimum": 53.69,
+        "maximum": 62.0
+      }
+    }
+  },
+  "webcam_tests": [
+    {
+      "seconds": 68.868,
+      "frames": 507,
+      "fps": 7.362,
+      "end_reason": "user_stop"
+    },
+    {
+      "seconds": 120.006,
+      "frames": 905,
+      "fps": 7.541,
+      "end_reason": "duration_limit"
+    },
+    {
+      "seconds": 138.516,
+      "frames": 884,
+      "fps": 6.382,
+      "end_reason": "user_stop"
+    },
+    {
+      "seconds": 326.54,
+      "frames": 6245,
+      "fps": 19.125,
+      "end_reason": "server_shutdown"
+    }
+  ],
+  "reliability": {
+    "cycles": 10,
+    "passed": 10,
+    "webcam_cycles": 5,
+    "video_cycles": 5,
+    "total_frames": 162
+  },
+  "isolated_live_qa_analytics": {
+    "sessions_total": 25,
+    "sessions_by_status": {
+      "created": 0,
+      "running": 0,
+      "completed": 24,
+      "failed": 0,
+      "interrupted": 1
+    },
+    "incidents_total": 15,
+    "incidents_by_status": {
+      "active": 0,
+      "closed": 15
+    },
+    "incidents_by_review": {
+      "pending": 15,
+      "confirmed": 0,
+      "dismissed": 0
+    },
+    "incidents_by_category": {
+      "helmet": 7,
+      "vest": 8
+    },
+    "recovered_incidents": 0,
+    "frames_processed": 27079,
+    "worker_frame_observations": 37790,
+    "unique_track_generations_total": 119,
+    "aggregate_pipeline_fps": 19.514,
+    "timed_sessions": 25,
+    "observation_counts": {
+      "helmet": {
+        "present_evidence": 17955,
+        "missing_evidence": 8504,
+        "unknown": 9912,
+        "conflicting_evidence": 1419
+      },
+      "vest": {
+        "present_evidence": 27770,
+        "missing_evidence": 2937,
+        "unknown": 7077,
+        "conflicting_evidence": 6
+      }
+    }
+  },
+  "limitations": [
+    "The planned 900-second webcam endurance test was not completed.",
+    "The extended video repeats the same source content.",
+    "Resource measurements are device-wide sampled values.",
+    "Sampled peaks are not guaranteed absolute peaks.",
+    "Tests do not prove the absence of memory leaks.",
+    "Different session FPS values are not controlled benchmark comparisons.",
+    "Worker observations are not unique individuals."
+  ]
+}
