@@ -30,7 +30,7 @@ Developed by **Kyaw Zin Win**, a final-year Computer Science student at Albukhar
 
 The model metrics, recorded pipeline throughput and test counts describe different aspects of the system. They are not interchangeable measures of workplace safety performance. See [Model development and evaluation](#model-development-and-evaluation) and [Testing and performance](#testing-and-performance) for conditions and limitations.
 
-**Explore:** [Features](#key-features) · [Architecture](#system-architecture) · [Evaluation](#model-development-and-evaluation) · [Dashboard](#dashboard) · [Run locally](#run-locally-on-windows) · [Limitations](#limitations-and-release-scope)
+**Explore:** [Watch the demo (2:36)](https://youtu.be/fn5oBB4Hs-s) · [Features](#key-features) · [Architecture](#system-architecture) · [Evaluation](#model-development-and-evaluation) · [Dashboard](#dashboard) · [Run locally](#run-locally-on-windows) · [Limitations](#limitations-and-release-scope)
 
 ## Problem and approach
 
@@ -199,13 +199,15 @@ Captured from the running local production application using demonstration media
 
 The screenshots illustrate a local decision-support prototype; potential incidents require human review. Repeated worker-frame observations are not counts of unique individuals.
 
-<!-- PORTFOLIO_SCREENSHOTS: replace this section with verified screenshots during Day 9 Phase 4. -->
-
 ### Demonstration video
 
-A short end-to-end demonstration is in preparation. The video link will be added once the real application recording has been completed and reviewed.
+[![Watch VisionGuard AI on YouTube. The dashboard detects a person, a helmet and a safety vest.](https://i.ytimg.com/vi/fn5oBB4Hs-s/maxresdefault.jpg)](https://youtu.be/fn5oBB4Hs-s)
 
-<!-- PORTFOLIO_VIDEO: insert the final verified video link during Day 9 Phase 5. -->
+**[Watch the 2:36 demo on YouTube](https://youtu.be/fn5oBB4Hs-s)**
+
+The demo opens with two workers and one safety vest. See how VisionGuard AI matches equipment to each worker and checks for two seconds of consistent evidence before flagging a potential incident for human review.
+
+[Worker tracking (0:27)](https://youtu.be/fn5oBB4Hs-s?t=27) · [Incident review (1:04)](https://youtu.be/fn5oBB4Hs-s?t=64) · [Model evaluation (1:32)](https://youtu.be/fn5oBB4Hs-s?t=92)
 
 ## API overview
 
