@@ -30,7 +30,7 @@ Developed by **Kyaw Zin Win**, a final-year Computer Science student at Albukhar
 
 The model metrics, recorded pipeline throughput and test counts describe different aspects of the system. They are not interchangeable measures of workplace safety performance. See [Model development and evaluation](#model-development-and-evaluation) and [Testing and performance](#testing-and-performance) for conditions and limitations.
 
-**Explore:** [Watch the demo (2:36)](https://youtu.be/fn5oBB4Hs-s) · [Features](#key-features) · [Architecture](#system-architecture) · [Evaluation](#model-development-and-evaluation) · [Dashboard](#dashboard) · [Run locally](#run-locally-on-windows) · [Limitations](#limitations-and-release-scope)
+**Explore:** [Project report](reports/final_project_report.md) · [Watch the demo (2:36)](https://youtu.be/fn5oBB4Hs-s) · [Features](#key-features) · [Architecture](#system-architecture) · [Evaluation](#model-development-and-evaluation) · [Dashboard](#dashboard) · [Run locally](#run-locally-on-windows) · [Limitations](#limitations-and-release-scope)
 
 ## Problem and approach
 
@@ -237,23 +237,19 @@ The supported deployment is a **single-user local demonstration on a trusted Win
 
 ### Existing validated checkout
 
-Use the existing environment instead of reinstalling or upgrading its dependencies.
+Use the existing virtual environment and build. To watch the workflow without local weights, open the [narrated demo](https://youtu.be/fn5oBB4Hs-s). To run it, follow the [isolated database procedure](docs/DEPLOYMENT.md#build-and-run) once and keep the original database offline.
 
-From the repository root in PowerShell:
+To reopen a previously created **demo database** from the repository root, run the following in PowerShell. Replace the filename only if you named your demo database differently.
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
-.\scripts\build_visionguard.ps1
-.\scripts\start_visionguard.ps1 -DatabasePath ".\data\visionguard.db"
+.\scripts\start_visionguard.ps1 -DatabasePath ".\data\new_local.db"
 ```
 
-Use the existing database only if it is the intended approved database; monitoring may create or update session and incident records. For portfolio capture, a separate demonstration database is recommended.
-
-Open `http://127.0.0.1:8000` in the browser. The compiled frontend is served by FastAPI; a separate Vite server is not needed in this mode.
+Open [the dashboard](http://127.0.0.1:8000) on the same computer. FastAPI serves the compiled frontend. Monitoring writes session and incident records to the chosen database.
 
 ### Fresh environment (baseline reproduction)
 
-The following is a baseline reproduction procedure, not a certified fresh-install result or dependency-security clearance. Review [deployment](docs/DEPLOYMENT.md), [security](docs/SECURITY.md) and [third-party licensing](docs/THIRD_PARTY_LICENSES.md) before proceeding. Do not change an already validated environment.
+The following is a baseline reproduction procedure, not a certified fresh-install result or dependency-security clearance. Review [deployment](docs/DEPLOYMENT.md), [security](docs/SECURITY.md) and [third-party licensing](docs/THIRD_PARTY_LICENSES.md) before proceeding. Keep the validated environment intact. Run these commands in a separate checkout only.
 
 ```powershell
 git clone https://github.com/KyawZinWin999333/VisionGuard-AI.git
@@ -272,8 +268,6 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 cd frontend
 npm ci
 cd ..
-
-.\scripts\build_visionguard.ps1
 ```
 
 If the documented versions or wheels are unavailable, stop and reconcile the source and compatible dependencies; do not blindly upgrade or disable Windows security protections.
@@ -290,17 +284,7 @@ Documented SHA-256 (also checked by the production launcher):
 E539A255C6B900F397CA6D2322A05D31129758FD64D7D7F98ABEB9635898379D
 ```
 
-For a **new, isolated database**, create the directory and migrate the new file only. Do not overwrite an existing database:
-
-```powershell
-New-Item -ItemType Directory -Path ".\data" -Force | Out-Null
-if (Test-Path ".\data\new_local.db") {
-    throw "Choose a new database path or explicitly approve the existing file."
-}
-$env:VISIONGUARD_DATABASE_URL = "sqlite:///./data/new_local.db"
-python -m alembic upgrade head
-.\scripts\start_visionguard.ps1 -DatabasePath ".\data\new_local.db"
-```
+Complete [database setup and startup](docs/DEPLOYMENT.md#build-and-run) using a new filename. The launcher checks the selected model, the SQLite file and the expected schema.
 
 In a separate PowerShell terminal, verify the running service:
 
@@ -320,7 +304,7 @@ The following results are recorded by the project during development; they are n
 | --- | --- | --- |
 | Backend regression | 58 tests + 17 subtests passed | [Day 8 checkpoint](reports/day8_checkpoint.md) |
 | Frontend lint and compiled production build | Passed | [Day 8 checkpoint](reports/day8_checkpoint.md) |
-| API compatibility / dashboard routes | 19 operations / 8 HTTP routes | [Day 8 deployment report](reports/day8_deployment_report.md) |
+| API compatibility / dashboard routes | 19 operations / 8 HTTP routes | [Day 8 retest results](reports/day8_qa_retest_results.json) |
 | Manual browser checks | User-confirmed pass | [Day 8 checkpoint](reports/day8_checkpoint.md) |
 | Responsive checks | 24/24 passed | [Day 7 QA checkpoint](reports/day7_checkpoint.md) |
 | Consecutive monitoring cycles | 10/10 passed (5 webcam, 5 video) | [Day 7 performance report](reports/day7_performance_report.json) |
@@ -352,8 +336,9 @@ Local `models/`, `data/`, authorized test media, the virtual environment and bui
 
 ## Documentation
 
+- [Final project report](reports/final_project_report.md)
+- [Day 9 acceptance checklist](reports/day9_checkpoint.md)
 - [System architecture and engineering diagrams](docs/ARCHITECTURE.md)
-
 - [Windows local deployment](docs/DEPLOYMENT.md)
 - [Security and privacy](docs/SECURITY.md)
 - [Third-party licensing review](docs/THIRD_PARTY_LICENSES.md)
@@ -382,7 +367,7 @@ Local `models/`, `data/`, authorized test media, the virtual environment and bui
 
 ## Licensing and attribution
 
-The source code uses third-party AI and software dependencies. The project records a CC BY 4.0 notice for the primary Construction-PPE dataset and a secondary Roboflow dataset used in an experimental training branch; the exact source/version, attribution and redistribution permissions remain under review. Do not assume that a dataset notice establishes rights over every image or trained checkpoint.
+The source code uses third-party AI and software dependencies. The project records a CC BY 4.0 notice for the primary Construction-PPE dataset and a secondary Roboflow dataset used in an experimental training branch. Both publisher pages identify CC BY 4.0. Matching the local exports to those releases and checking downstream rights remain open. Do not assume that a dataset notice establishes rights over every image or trained checkpoint.
 
 No final repository-wide license or permission to redistribute trained weights is asserted here. Review [third-party licensing considerations](docs/THIRD_PARTY_LICENSES.md) and [security guidance](docs/SECURITY.md) before reuse, redistribution or deployment beyond the local prototype.
 

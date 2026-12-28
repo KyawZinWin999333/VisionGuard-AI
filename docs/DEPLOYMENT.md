@@ -43,28 +43,56 @@ and resolve the discrepancy.
 
 ## Build and run
 
-From repository root:
+### First run with an isolated demo database
+
+The following commands target the validated checkout. Adjust the root for a new clone. Use a **new** filename in the data directory. The migration uses the project Python interpreter and a temporary process-level URL. The command restores its previous value even on failure.
 
 ```powershell
-.\scripts\build_visionguard.ps1
-# For a NEW database only; choose a separate path, never replace existing data:
-$env:VISIONGUARD_DATABASE_URL = "sqlite:///./data/new_local.db"
-python -m alembic upgrade head
-# Explicitly select the intended database:
-.\scripts\start_visionguard.ps1 -DatabasePath ".\data\new_local.db"
+Set-Location -LiteralPath 'C:\my proj\VisionGuard-AI' -ErrorAction Stop
+& {
+    $ErrorActionPreference = 'Stop'
+    $python = '.\.venv\Scripts\python.exe'
+    $demo = '.\data\new_local.db'
+    if (Test-Path -LiteralPath $demo) { throw 'Choose a fresh file or use the reopen command.' }
+    .\scripts\build_visionguard.ps1
+    New-Item -ItemType Directory -Path '.\data' -Force | Out-Null
+    $old = $env:VISIONGUARD_DATABASE_URL
+    try {
+        $path = [IO.Path]::GetFullPath((Join-Path $PWD.Path $demo)).Replace('\','/')
+        $env:VISIONGUARD_DATABASE_URL = "sqlite:///$path"
+        & $python -m alembic upgrade head
+        if ($LASTEXITCODE -ne 0) { throw 'Migration failed. Do not start the server.' }
+    } finally {
+        $env:VISIONGUARD_DATABASE_URL = $old
+    }
+    .\scripts\start_visionguard.ps1 -DatabasePath $demo
+}
 ```
 
-For an existing approved database, skip creating a new one and pass its path
-to the launcher. The launcher checks schema, model hash and database integrity.
-Production mode is opt-in through VISIONGUARD_SERVE_FRONTEND=true. It serves the
-compiled dashboard at http://127.0.0.1:8000 and OpenAPI at
-http://127.0.0.1:8000/docs. Development mode remains unchanged (Vite 5173,
-FastAPI 8000; leave VISIONGUARD_SERVE_FRONTEND unset/false).
+### Reopen the demo
 
-Use only allowed JPEG/PNG uploads and authorized local camera/video sources.
-Stop monitoring explicitly and verify persistence before Ctrl+C in the backend
-terminal. The launcher restores its environment variables when it exits.
-Do not terminate unrelated processes or delete databases during troubleshooting.
+With an existing build and migrated demonstration file, run only the launcher from the repository root. Always pass the demo path. Omitting it selects the original database by default.
+
+```powershell
+.\scripts\start_visionguard.ps1 -DatabasePath '.\data\new_local.db'
+```
+
+The [launcher](../scripts/start_visionguard.ps1) verifies the selected SHA-256, SQLite quick check and Alembic revision `2f81eba0a14f`. It sets `VISIONGUARD_SERVE_FRONTEND=true` for one Uvicorn worker and restores its environment on exit. The validated build uses relative API paths. Vite is only needed for frontend development.
+
+### Acceptance and shutdown
+
+1. Open [the dashboard](http://127.0.0.1:8000) on the host and refresh [Monitoring History](http://127.0.0.1:8000/history). Both should load. Inspect [OpenAPI](http://127.0.0.1:8000/docs) locally if needed.
+2. In a second PowerShell window, run the read-only checks below. Expect `ok`, a VisionGuard service name and an idle state before starting a session.
+
+```powershell
+$api = 'http://127.0.0.1:8000/api/v1'
+Invoke-RestMethod "$api/health"
+Invoke-RestMethod "$api/live/status" | Select-Object status, persistence_state
+```
+
+3. For an optional smoke test, use authorized demo media only. Check that the selected source appears, frames advance and the annotated stream updates. A session can complete with zero incidents.
+4. Stop monitoring explicitly. Check the final status and `persistence_state` using the previous command. Confirm `persisted` and the saved row in History before pressing Ctrl+C in the server terminal. Closing the browser alone does not stop capture.
+5. If persistence failed, record the sanitized error and keep the database and sidecars intact. Do not retry against the original database.
 
 ## Troubleshooting
 

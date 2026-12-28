@@ -4,11 +4,7 @@
 
 VisionGuard AI is a single-user, local PPE decision-support prototype. Operators must review detections. Tracking identifiers are temporary. Lost tracks and session shutdown do not establish recovery.
 
-Run on a trusted Windows account. Bind explicitly to IPv4 loopback and keep one backend worker. For local development, start the backend from the repository root with the intended database selected.
-
-```powershell
-.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --workers 1
-```
+Run on a trusted Windows account. Bind explicitly to IPv4 loopback and keep one backend worker. Use the [Windows launcher with an explicit demo file](DEPLOYMENT.md#build-and-run). Starting the backend with no database override can select the original database.
 
 Do not expose the backend, dev server, camera stream or API documentation over LAN, a tunnel or the public internet. No application login, role enforcement or TLS is provided. Other local programs and users with access to the machine may be able to read records, change reviews or control monitoring. Public use requires authentication, authorization for each operation, TLS, abuse controls and a privacy review.
 
@@ -32,6 +28,19 @@ Keep Windows protections in place. If Smart App Control blocks an executable, ch
 ## Verification and reporting
 
 Run the backend regression suite with a disposable database, including tests/test_local_security.py. Verify actual listeners after startup. Treat device configuration, dependency audits, license review and deployment validation as separate release checks. Report concerns privately to the project maintainer with the version, affected feature and sanitized observations. Do not include secrets, raw logs, footage or personal data in public issues.
+
+## Day 9 release decision
+
+The [Day 8 security report](../reports/day8_security_report.md) records outstanding Python dependency findings. The published summary does not list affected versions, advisory identifiers or remediation status per package. Its npm result describes the audit at that time only. The [retest](../reports/day8_qa_retest_results.json) covers local application behavior.
+
+Before a broader trial, the maintainer should complete the following checks.
+
+1. Reconcile the private audit with the two Python requirement files. Record advisory IDs, dependency paths, exposure, proposed fixes and ownership in a private register.
+2. Evaluate changes in an isolated copy. Recheck dependency compatibility, CUDA inference, upload handling, stream shutdown, persistence and review. Keep the validated GPU environment intact.
+3. Define access, consent, retention, deletion and recovery procedures. Introduce authenticated access, per-operation authorization, TLS and abuse controls before moving beyond loopback.
+4. Independently review the exact frames, identifiers, source filenames, audio and distribution rights before sharing new media. Anyone with the [demo link](https://youtu.be/fn5oBB4Hs-s) can reshare it. The public README makes it discoverable.
+
+If an unexpected stop occurs, verify the saved outcome in History. Preserve sanitized diagnostics privately and investigate the request initiator. After an image analysis error, disregard any previous annotations until a successful response for the current image. See the [QA register](../reports/day7_bug_register.md).
 
 ## Reference guidance
 

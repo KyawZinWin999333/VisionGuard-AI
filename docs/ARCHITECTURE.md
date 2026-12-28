@@ -7,6 +7,10 @@ This guide documents the implemented system at the Day 8 source baseline. It des
 
 [Repository overview](../README.md) · [Windows deployment](DEPLOYMENT.md) · [Security and privacy](SECURITY.md) · [Third-party licensing](THIRD_PARTY_LICENSES.md)
 
+## Reading the demonstration
+
+The [narrated walkthrough](https://youtu.be/fn5oBB4Hs-s) uses recorded dashboard views. At [0:27](https://youtu.be/fn5oBB4Hs-s?t=27), follow the equipment assignment in diagram 3 and the evidence window in diagram 4. At [1:04](https://youtu.be/fn5oBB4Hs-s?t=64), compare diagrams 6 and 8. A session can end with a closed incident whose human review remains pending. The [final report](../reports/final_project_report.md) explains the measurement limits.
+
 ## Diagram index
 
 | Diagram | Engineering concern |
